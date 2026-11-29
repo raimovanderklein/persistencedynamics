@@ -13,7 +13,7 @@ Each regime behaves like one familiar kind of system, its type, and each fails i
 
 ## Potentiality: the capacitor
 
-Hold and cross are both active. A capacitor stores charge until it discharges all at once. Material gathers against a threshold. Below the threshold the loading signal is a brake; above it, the same signal is the trigger and everything gathered is released in one event. This is how a steady flow becomes a rhythm: without a threshold, inflow and outflow would track each other and there would be no clock. *In an immune response: a lymph node loads antigen up to the threshold for priming T-cells.*
+Hold and cross are both active. This is the loading regime. A capacitor stores charge until it discharges all at once. Material gathers against a threshold: hold keeps what has been gathered, and cross builds toward its peak. When cross reaches its peak the threshold is crossed, everything gathered is released in one event, hold goes latent and Construction begins. Below the threshold the loading signal is a brake; above it, the same signal is the trigger. This is how a steady flow becomes a rhythm: without a threshold, inflow and outflow would track each other and there would be no clock. *In an immune response: a lymph node loads antigen up to the threshold for priming T-cells.*
 
 *Potentiality fails when it releases before enough has gathered, or never releases at all.*
 
@@ -34,3 +34,7 @@ Hold and cross are both latent. That sounds like nothing is happening, but it is
 Hold is active and cross is latent. A homeostat holds a setpoint by watching for drift and correcting it. What survived the Encounter is kept, and what is finished is released. The correction itself produces the disturbance that starts the next round. *In an immune response: the tumour is cleared, and a memory population is kept for next time.*
 
 *Conservation fails when nothing is released, or when what should have been kept is lost.*
+
+## Every regime has its own Potentiality
+
+Each regime of a persistor contains a faster persistor one level down, which runs its own four regimes, starting with its own Potentiality. So every regime opens with a loading phase one level down, and every threshold is a capacitor firing at the moment one wave reaches its extreme. Because Potentiality can be found at every regime boundary by moving one level down, a reading must fix its level before it names a regime. A reading that is free to change level can make any observation fit.

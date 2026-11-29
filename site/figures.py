@@ -56,7 +56,7 @@ def waves(n, interactive=False):
         out.append(f'<circle class="dot-h" cx="{x0}" cy="{Y(1)}" r="5" fill="{INK}"/>')
         out.append(f'<circle class="dot-c" cx="{x0}" cy="{Y(.5)}" r="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
     body = svg(W, H, "".join(out), "Hold and cross drawn as two waves of the same period, a quarter of a period apart, over one round of the cycle.", "waves")
-    return fig(body, "Hold and cross over one round. Hold (solid) and cross (dashed) are the same wave, a quarter of a period apart. Each operation is active above the midline and latent below it. Each regime is one quarter of the round, and each of the four thresholds is the moment one of the two waves crosses the midline: one bit flips.", n)
+    return fig(body, "Hold and cross over one round. Hold (solid) and cross (dashed) are the same wave, a quarter of a period apart. Each operation is active above the midline and latent below it. Each regime is one quarter of the round. Each of the four thresholds is the moment one wave reaches its extreme, a capacitor firing, while the other wave crosses the midline: one bit flips.", n)
 
 
 def phase(n, interactive=False):
@@ -90,7 +90,7 @@ def phase(n, interactive=False):
     if interactive:
         out.append(f'<circle class="dot-p" cx="{PX(hold(0))}" cy="{PY(cross(0))}" r="7" fill="{INK}"/>')
     body = svg(W, H, "".join(out), "Hold plotted against cross traces a circle. The four regimes are its quadrants; at each of the four thresholds one bit flips.", "phase")
-    return fig(body, "The same round as a circle. Plot hold (active to the left) against cross (active at the top) and the two waves trace a circle, clockwise. The four regimes are its quadrants, and the four thresholds are the points where it crosses an axis.", n)
+    return fig(body, "The same round as a circle. Plot hold (active to the left) against cross (active at the top) and the two waves trace a circle, clockwise. The four regimes are its quadrants. The four thresholds are the points where the circle reaches its furthest extent along one axis and crosses the other.", n)
 
 
 def dimensions(n):
