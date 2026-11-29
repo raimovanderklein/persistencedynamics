@@ -3,8 +3,9 @@
 Usage: python3 site/build.py [outdir]   (default: _site)
 Needs: pip install markdown
 Pages: home, the persistor, the theory (theory/01 to 07 and 09 on one page), what came before, and about.
+Also writes sitemap.xml (lastmod from git history), robots.txt, llms.txt, 404.html and og.png (the share image).
 """
-import html, re, shutil, sys
+import html, json, re, shutil, subprocess, sys
 from pathlib import Path
 import markdown
 
@@ -30,10 +31,79 @@ BAR = '<div class="bar" aria-hidden="true"><i style="background:#1B5BD8"></i><i 
 CITE = ('<p>Cite as: van der Klein, R. (2026). <i>Persistence Dynamics: The Internal Geometry of Dissipative-Autopoietic Systems.</i> '
         'Zenodo. <a href="https://doi.org/10.5281/zenodo.20415561">doi:10.5281/zenodo.20415561</a></p><p style="margin:0">Text and figures are licensed CC BY 4.0.</p>')
 
+# Search metadata. Wording comes from the paper (Zenodo v1, May 2026): its title, abstract and keywords.
+DOI = "10.5281/zenodo.20415561"
+AUTHOR = "Raimo van der Klein"
+OG_IMAGE = f"{SITE}/og.png"
+OG_ALT = "Persistence Dynamics: the four regimes as the corners of the hold and cross square."
+PAPER = {
+    "@type": "ScholarlyArticle", "@id": f"https://doi.org/{DOI}",
+    "name": "Persistence Dynamics: The Internal Geometry of Dissipative-Autopoietic Systems",
+    "headline": "Persistence Dynamics: The Internal Geometry of Dissipative-Autopoietic Systems",
+    "abstract": ("Persistence Dynamics specifies the internal geometry of systems that maintain themselves by running. "
+                 "Two operations (hold and cross), each either active or latent, produce four regimes (Potentiality, "
+                 "Construction, Encounter, Conservation) that any persisting system traverses in a forced order."),
+    "author": {"@id": f"{SITE}/about/#author"},
+    "datePublished": "2026-05-27", "inLanguage": "en",
+    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI},
+    "url": f"https://doi.org/{DOI}", "sameAs": f"https://zenodo.org/records/{DOI.split('.')[-1]}",
+    "publisher": {"@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org"},
+    "keywords": ["dissipative systems", "autopoiesis", "persistence", "four regimes", "golden ratio",
+                 "scale invariance", "structural geometry"],
+}
+PERSON = {"@type": "Person", "@id": f"{SITE}/about/#author", "name": AUTHOR, "url": f"{SITE}/about/",
+          "jobTitle": "Founder", "worksFor": {"@type": "Organization", "name": "Encounter", "url": "https://encounter.bio"}}
+WEBSITE = {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Persistence Dynamics",
+           "description": "The theory of what makes things last: the internal geometry of systems that maintain themselves by running.",
+           "inLanguage": "en", "author": {"@id": f"{SITE}/about/#author"}, "publisher": {"@id": f"{SITE}/about/#author"},
+           "license": "https://creativecommons.org/licenses/by/4.0/"}
 
-def page(url, title, desc, main, script=""):
+# One description per page, under about 160 characters, in the paper's and the site's own terms.
+DESC = {
+    "/": ("The internal geometry of systems that maintain themselves by running: two operations, "
+          "four regimes in a forced order, closure, and recursion across scales."),
+    "/persistor/": ("The persistor is the unit of Persistence Dynamics: one cycle that creates the structure for the next. "
+                    "Anything that persists by running is a persistor."),
+    "/theory/": ("How a persistor works, in eight steps: hold and cross, four regimes, the forced order, closure, "
+                 "cycles inside cycles, and how the theory could be wrong."),
+    "/lineage/": ("What Persistence Dynamics builds on, from Cannon, Schrödinger and Prigogine to Maturana and Varela, "
+                  "and how it sits beside Friston, Kauffman, Cronin and Walker."),
+    "/about/": ("Persistence Dynamics is developed by Raimo van der Klein, founder of Encounter. First published on Zenodo "
+                "in May 2026, doi:10.5281/zenodo.20415561."),
+}
+
+
+def jsonld(url, full, desc, kind="WebPage"):
+    web = {"@type": kind, "@id": f"{SITE}{url}#page", "url": f"{SITE}{url}", "name": full, "description": desc,
+           "isPartOf": {"@id": f"{SITE}/#website"}, "inLanguage": "en", "author": {"@id": f"{SITE}/about/#author"},
+           "about": {"@id": f"https://doi.org/{DOI}"}, "license": "https://creativecommons.org/licenses/by/4.0/",
+           "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE}}
+    if kind == "ProfilePage":
+        web["mainEntity"] = {"@id": f"{SITE}/about/#author"}
+    data = {"@context": "https://schema.org", "@graph": [web, WEBSITE, PERSON, PAPER]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def page(url, title, desc, main, script="", full=None, kind="WebPage", index=True):
     nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if url == u else ""}>{l}</a>' for u, l in NAV)
-    full = "Persistence Dynamics" if url == "/" else f"{title} · Persistence Dynamics"
+    full = full or f"{title} · Persistence Dynamics"
+    if index:
+        meta = f"""<link rel="canonical" href="{SITE}{url}">
+<meta name="author" content="{AUTHOR}">
+<meta property="og:type" content="{'website' if url == '/' else 'article'}">
+<meta property="og:site_name" content="Persistence Dynamics">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{html.escape(full)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{SITE}{url}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(OG_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+{jsonld(url, full, desc, kind)}"""
+    else:
+        meta = '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -41,10 +111,7 @@ def page(url, title, desc, main, script=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{SITE}{url}">
-<meta property="og:title" content="{html.escape(full)}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{SITE}{url}">
+{meta}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="/style.css">
@@ -114,6 +181,7 @@ def theory_page():
     for i, s in enumerate(THEORY, 1):
         title, rest = split_title((ROOT / f"theory/{s}.md").read_text())
         body = render(rest, f"theory/{s}.md", figs, live=True)
+        body = re.sub(r"<h2>(.*?)</h2>", r'<h3 class="sub">\1</h3>', body)
         toc.append((i, title))
         sections.append(f'<section id="s{i}"><h2 data-num="{i}">{html.escape(title)}</h2>{body}</section>')
     side = "".join(f'<li><span>{i}</span><a href="#s{i}">{html.escape(t)}</a></li>' for i, t in toc)
@@ -127,11 +195,11 @@ def theory_page():
 </div>
 <aside class="side"><div class="sticky"><p class="sc muted" style="margin:0">Contents</p><ol>{side}</ol></div></aside>
 </article>"""
-    write("/theory/", page("/theory/", "The theory", "How a persistor works, in eight steps: two operations, two dimensions, four regimes, one forced order, closure, cycles inside cycles, five conditions, and how the theory could be wrong.", main, SYNC))
+    write("/theory/", page("/theory/", "The theory", DESC["/theory/"], main, SYNC))
     return toc
 
 
-def doc(src, url, prev=None, nxt=None):
+def doc(src, url, prev=None, nxt=None, kind="WebPage"):
     title, rest = split_title((ROOT / src).read_text())
     body = render(rest, src, Counter())
     body = re.sub(r"<h2>(.*?)</h2>", r'</section><section><h2>\1</h2>', body)
@@ -147,8 +215,7 @@ def doc(src, url, prev=None, nxt=None):
 </div>
 <div></div>
 </article>"""
-    desc = re.sub(r"[*_\[\]]|\(.*?\)", "", rest.strip().split("\n\n")[0])[:200]
-    write(url, page(url, title, desc, main))
+    write(url, page(url, title, DESC[url], main, kind=kind))
 
 
 SYNC = """<script>
@@ -231,7 +298,23 @@ def home(toc):
 </ol>''')}
 {section("Who", '''<p>Persistence Dynamics is developed by Raimo van der Klein at <a href="https://encounter.bio">Encounter</a>, which applies it to cancer. It was first published as a preprint on <a href="https://doi.org/10.5281/zenodo.20415561">Zenodo</a> in May 2026. It builds on a line of thinkers from Walter Cannon to C. S. Holling: <a href="/lineage/">what came before</a>.</p>
 <p><a href="/about/">About the author and the paper →</a></p>''')}"""
-    write("/", page("/", "Persistence Dynamics", "Why does anything last? Persistence Dynamics: anything that persists by running is a persistor, one cycle of four regimes in a forced order that creates the structure for the next.", main))
+    write("/", page("/", "Persistence Dynamics", DESC["/"], main,
+                    full="Persistence Dynamics: The Internal Geometry of Dissipative-Autopoietic Systems"))
+
+# Each page and the files it is built from, for the sitemap's lastmod.
+SOURCES = {"/": ["site/build.py", "site/figures.py"], "/persistor/": ["persistor/README.md"],
+           "/theory/": [f"theory/{s}.md" for s in THEORY] + ["site/figures.py"],
+           "/lineage/": ["theory/08-what-came-before.md"], "/about/": ["about/README.md"]}
+
+
+def lastmod(paths):
+    """Date of the last commit that touched any of the page's sources (needs full git history)."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *paths], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        out = ""
+    return out or __import__("datetime").date.today().isoformat()
 
 
 def main():
@@ -242,13 +325,14 @@ def main():
     home(toc)
     doc("persistor/README.md", "/persistor/", prev=("/", "Home"), nxt=("/theory/", "How it works: the theory"))
     doc("theory/08-what-came-before.md", "/lineage/", prev=("/theory/", "The theory"), nxt=("/about/", "About"))
-    doc("about/README.md", "/about/", prev=("/lineage/", "What came before"), nxt=("/persistor/", "Start with the persistor"))
+    doc("about/README.md", "/about/", prev=("/lineage/", "What came before"), nxt=("/persistor/", "Start with the persistor"), kind="ProfilePage")
     shutil.copy(HERE / "style.css", OUT / "style.css")
     shutil.copy(HERE / "favicon.svg", OUT / "favicon.svg")
     (OUT / "CNAME").write_text("persistencedynamics.com\n")
-    urls = ["/", "/persistor/", "/theory/", "/lineage/", "/about/"]
+    shutil.copy(HERE / "og.png", OUT / "og.png")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+                                     + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(src)}</lastmod></url>\n"
+                                               for u, src in SOURCES.items()) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / "llms.txt").write_text(
         "# Persistence Dynamics\n\n> A theory of what makes things last. Two operations (hold, cross), each active or latent, give four regimes "
@@ -256,7 +340,7 @@ def main():
         "a holon in Koestler's sense: one cycle that creates the structure for the next. Every closed cycle is one part of a larger one.\n\n"
         f"- [The persistor]({SITE}/persistor/): the unit of the theory; anything that persists by running is a persistor\n- [The theory]({SITE}/theory/): how a persistor works, in eight steps, and how it could be wrong\n"
         f"- [What came before]({SITE}/lineage/): the traditions the theory builds on\n- [About]({SITE}/about/): Raimo van der Klein, Encounter, and the paper (Zenodo, doi:10.5281/zenodo.20415561)\n")
-    (OUT / "404.html").write_text(page("/404/", "Not found", "Page not found.",
+    (OUT / "404.html").write_text(page("/404/", "Not found", "Page not found.", index=False, main=
         '<section class="sec row"><div></div><div><h1 class="thesis">This page does not persist.</h1>'
         '<p class="lede"><a href="/">Back to the start</a></p></div><div></div></section>'))
     print(f"built {OUT}")

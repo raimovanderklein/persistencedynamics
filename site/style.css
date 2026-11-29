@@ -32,6 +32,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .body section+section{margin-top:72px;padding-top:36px;border-top:1px solid var(--ink)}
 .body h2{font-size:32px;line-height:1.2;margin:0 0 20px}
 .body h3{font-size:23px;line-height:1.25;margin:40px 0 12px}
+.body h3.sub{font-size:32px;line-height:1.2;margin:0 0 20px}
 .body [data-num]::before{content:attr(data-num);position:absolute;left:-198px;width:150px;color:var(--muted);font-style:italic;font-size:17px;padding-top:.5em;font-feature-settings:"lnum" 1}
 .body ul,.body ol{padding-left:1.2em;margin:0 0 18px}
 .body li{margin-bottom:8px}
