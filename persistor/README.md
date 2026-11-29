@@ -21,7 +21,7 @@ A persistor has two operations, hold and cross, and each is active or latent. Th
 | Encounter | latent | latent | The built form meets what it was built for | T-cells engage the tumour |
 | Conservation | active | latent | What worked is kept, what is done is released | Memory cells remain |
 
-Between the regimes are four thresholds. At each one, exactly one of the two operations flips: hold goes latent, then cross, then hold comes back, then cross. At the last threshold the round closes, and what Conservation releases becomes the material the next Potentiality gathers. **Without closure there is no persistor, and the closure is the seed of the next one.**
+Between the regimes are four thresholds. Each is the moment one wave reaches its extreme, a capacitor firing, and at that moment the other operation flips: hold goes latent, then cross, then hold comes back, then cross. The first is where Potentiality's loading ends: cross reaches its peak, hold goes latent and Construction begins. At the last threshold the round closes, and what Conservation releases becomes the material the next Potentiality gathers. **Without closure there is no persistor, and the closure is the seed of the next one.**
 
 ## How persistors build on each other
 
