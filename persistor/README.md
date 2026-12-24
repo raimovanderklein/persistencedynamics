@@ -10,7 +10,7 @@ Every persistor contains smaller persistors and sits inside a larger one. A T-ce
 
 ## How a persistor runs
 
-A persistor has two operations, hold and cross, and each is active or latent. The four combinations are the four regimes. The cycle runs around them in one direction, and each step switches exactly one operation.
+A persistor has two operations, hold and cross, and each is active or latent. The four combinations are the four regimes. The two operations act on each other: cross follows hold, and spends it. While hold is active it raises cross, and while cross is active it empties hold; while hold is latent cross fades, and while cross is latent hold refills. That is why the cycle runs around the regimes in one direction, and why each step switches exactly one operation.
 
 <!-- fig:square -->
 
@@ -21,7 +21,7 @@ A persistor has two operations, hold and cross, and each is active or latent. Th
 | Encounter | latent | latent | The built form meets what it was built for | T-cells engage the tumour |
 | Conservation | active | latent | What worked is kept, what is done is released | Memory cells remain |
 
-Between the regimes are four thresholds. Each is the moment one wave reaches its extreme, a capacitor firing, and at that moment the other operation flips: hold goes latent, then cross, then hold comes back, then cross. The first is where Potentiality's loading ends: cross reaches its peak, hold goes latent and Construction begins. At the last threshold the round closes, and what Conservation releases becomes the material the next Potentiality gathers. **Without closure there is no persistor, and the closure is the seed of the next one.**
+Between the regimes are four thresholds. Each is the moment one operation turns at its extreme, a capacitor firing, and at that moment the other operation flips: hold goes latent, then cross, then hold comes back, then cross. The first is where Potentiality's loading ends: cross turns at its peak, hold goes latent and Construction begins. The four turning points are points of no return: the operation that has just flipped cannot flip back while the one that pushed it stays where it is. At the last threshold the round closes, and what Conservation releases becomes the material the next Potentiality gathers. **Without closure there is no persistor, and the closure is the seed of the next one.**
 
 ## How persistors build on each other
 

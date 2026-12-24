@@ -44,7 +44,9 @@ def waves(n, interactive=False):
         out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{w}"{dash}/>')
     out.append(f'<text x="{X(8):.1f}" y="{Y(hold(8))-10:.1f}" font-size="16" font-style="italic" fill="{INK}">hold</text>')
     out.append(f'<text x="{X(84):.1f}" y="{Y(cross(90))-10:.1f}" font-size="16" font-style="italic" fill="{INK}" text-anchor="end">cross</text>')
-    # threshold crossings
+    # turning points: one wave at its extreme (filled), the other crossing the midline (open)
+    for p, f in ((0, hold), (90, cross), (180, hold), (270, cross), (360, hold)):
+        out.append(f'<rect x="{X(p)-4.5:.1f}" y="{Y(f(p))-4.5:.1f}" width="9" height="9" fill="{INK}" transform="rotate(45 {X(p):.1f} {Y(f(p)):.1f})"/>')
     names = {90: "hold flips", 180: "cross flips", 270: "hold flips", 360: "cross flips"}
     for p, nm in names.items():
         out.append(f'<circle cx="{X(p):.1f}" cy="{Y(.5):.1f}" r="4" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>')
@@ -56,7 +58,7 @@ def waves(n, interactive=False):
         out.append(f'<circle class="dot-h" cx="{x0}" cy="{Y(1)}" r="5" fill="{INK}"/>')
         out.append(f'<circle class="dot-c" cx="{x0}" cy="{Y(.5)}" r="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
     body = svg(W, H, "".join(out), "Hold and cross drawn as two waves of the same period, a quarter of a period apart, over one round of the cycle.", "waves")
-    return fig(body, "Hold and cross over one round. Hold (solid) and cross (dashed) are the same wave, a quarter of a period apart. Each operation is active above the midline and latent below it. Each regime is one quarter of the round. Each of the four thresholds is the moment one wave reaches its extreme, a capacitor firing, while the other wave crosses the midline: one bit flips.", n)
+    return fig(body, "Hold and cross over one round. Hold (solid) and cross (dashed) are the same wave, a quarter of a period apart. Each operation is active above the midline and latent below it. Each regime is one quarter of the round. Each threshold is the moment one wave turns at its extreme (filled mark), a capacitor firing, while the other wave crosses the midline (open mark): one bit flips. The four turning points are points of no return: the bit that has just flipped cannot flip back, because the wave that pushed it across is still on the same side of its own midline.", n)
 
 
 def phase(n, interactive=False):
@@ -272,7 +274,7 @@ def yields(n):
         out.append(f'<text x="{ox + side/2}" y="{y0 + side + 48}" font-size="26" text-anchor="middle" fill="{INK}">{label}</text>')
         out.append(f'<text x="{ox + side/2}" y="{y0 + side + 74}" font-size="14" text-anchor="middle" fill="{MUTED}">{title}</text>')
     body = svg(W, H, "".join(out), "Three loops on the hold and cross square: once round encloses the whole square, plus one; a diagonal shortcut encloses half; the reverse loop encloses minus one.")
-    cap = ("What one round produces, read as the area its loop encloses on the square of Figure 1. "
+    cap = ("What one round produces, read as the area its loop encloses on the square above. "
            "Once round, one switch at a time, encloses the whole square. A shortcut across the diagonal, where both operations switch at once, skips Conservation and encloses half. "
            "The same loop run backwards encloses the whole square with the opposite sign: it consumes. The orders not shown cross their own path and enclose nothing.")
     return fig(body, cap, n)
@@ -312,3 +314,38 @@ def lineage(n):
 
 FIGS["lineage"] = lineage
 FIGS["yields"] = yields
+
+def relations(n):
+    """Cross follows hold, and spends it: the four relations as one loop with opposite signs."""
+    W, H = 500, 330
+    hx, cx, y = 80, 420, 165
+    out = []
+    for x, lab in ((hx, "hold"), (cx, "cross")):
+        out.append(f'<circle cx="{x}" cy="{y}" r="40" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>')
+        out.append(f'<text x="{x}" y="{y+7}" text-anchor="middle" font-size="24" font-style="italic" fill="{INK}">{lab}</text>')
+
+    def arc(x1, x2, up, sign, strong, weak):
+        dy = -1 if up else 1
+        ya = y + dy * 26
+        ctrl = y + dy * 120
+        mx = (x1 + x2) / 2
+        out.append(f'<path d="M{x1} {ya} Q{mx} {ctrl} {x2} {ya}" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+        # arrow head along the tangent at the end point
+        ang = math.degrees(math.atan2(ya - ctrl, x2 - mx))
+        out.append(f'<path d="M-10 -6 L4 0 L-10 6 Z" fill="{INK}" transform="translate({x2:.1f} {ya:.1f}) rotate({ang:.1f})"/>')
+        my = (ya + ctrl) / 2 + dy * 0
+        my = y + dy * 73
+        out.append(f'<circle cx="{mx}" cy="{my}" r="13" fill="{PAPER}" stroke="{INK}" stroke-width="1.2"/>')
+        out.append(f'<text x="{mx}" y="{my+6}" text-anchor="middle" font-size="19" fill="{INK}">{sign}</text>')
+        ty = my - 28 if up else my + 36
+        out.append(f'<text x="{mx}" y="{ty}" text-anchor="middle" font-size="18" fill="{INK}">{strong}</text>')
+        out.append(f'<text x="{mx}" y="{ty - 22 if up else ty + 22}" text-anchor="middle" font-size="16.5" font-style="italic" fill="{MUTED}">{weak}</text>')
+
+    arc(hx + 31, cx - 31, True, "+", "while hold is active, it raises cross", "while hold is latent, cross fades")
+    arc(cx - 31, hx + 31, False, "\u2212", "while cross is active, it empties hold", "while cross is latent, hold refills")
+    body = svg(W, H, "".join(out), "Hold raises cross and cross empties hold: one relation feeds, the other consumes, and the cycle keeps turning.")
+    cap = ("Cross follows hold, and spends it. Hold feeds cross and cross consumes hold. Two operations that fed each other would lock with both active, "
+           "and two that consumed each other would settle. One feeding and one consuming never settle, so the cycle runs.")
+    return fig(body, cap, n)
+
+FIGS["relations"] = relations
