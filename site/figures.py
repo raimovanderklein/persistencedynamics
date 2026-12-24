@@ -285,7 +285,8 @@ FIGS = {"waves": waves, "phase": phase, "dimensions": dimensions, "order": order
 
 
 def lineage(n):
-    rows = [("1932", "Cannon", "homeostasis", "Conservation"),
+    rows = [("BCE", "I Ching", "two lines, four images", "two operations, four regimes"),
+            ("1932", "Cannon", "homeostasis", "Conservation"),
             ("1944", "Schrödinger", "order from order", "the question"),
             ("1947", "Gray", "one-bit code", "the forced order"),
             ("1952", "Ashby", "the homeostat", "the regime types"),
@@ -308,7 +309,7 @@ def lineage(n):
         out.append(f'<text x="{W-20}" y="{y}" text-anchor="end" font-size="16" fill="{INK}">{pd}</text>')
         if i:
             out.append(f'<line x1="40" y1="{y-rh+9}" x2="{W-20}" y2="{y-rh+9}" stroke="{HAIR}"/>')
-    body = svg(W, H, "".join(out), "Ten predecessors and the part of Persistence Dynamics each one feeds.")
+    body = svg(W, H, "".join(out), "Eleven sources, from the I Ching on, and the part of Persistence Dynamics each one feeds.")
     return fig(body, "Where each tradition connects. Each line runs from an idea to the part of the theory it lives on in.", n)
 
 
@@ -343,9 +344,50 @@ def relations(n):
 
     arc(hx + 31, cx - 31, True, "+", "while hold is active, it raises cross", "while hold is latent, cross fades")
     arc(cx - 31, hx + 31, False, "\u2212", "while cross is active, it empties hold", "while cross is latent, hold refills")
-    body = svg(W, H, "".join(out), "Hold raises cross and cross empties hold: one relation feeds, the other consumes, and the cycle keeps turning.")
+    body = svg(W, H, "".join(out), "Hold raises cross and cross empties hold: one relation feeds, the other consumes, and the two turn around the point between them.")
     cap = ("Cross follows hold, and spends it. Hold feeds cross and cross consumes hold. Two operations that fed each other would lock with both active, "
-           "and two that consumed each other would settle. One feeding and one consuming never settle, so the cycle runs.")
+           "and two that consumed each other would settle. One feeding and one consuming turn around the point between them.")
     return fig(body, cap, n)
 
 FIGS["relations"] = relations
+
+def knocks(n, seed=7):
+    """Lasting needs an answer: the same run of knocks, with and without a cross that answers hold. Computed, fixed seed."""
+    import random
+    rnd = random.Random(seed)
+    B, T, k = 40, 420, 0.12
+    kn = [rnd.choice((-1, 1)) for _ in range(T)]
+    def run(answer):
+        h, path = B / 2, [B / 2]
+        for t in range(T):
+            h = h + kn[t] - (k * (h - B / 2) if answer else 0)
+            path.append(h)
+            if h <= 0 or h >= B:
+                break
+        return path
+    W, H, x0, x1 = 560, 380, 80, 548
+    rows = [(run(False), "takes no notice of how full it is", 40), (run(True), "lets more go when it is fuller", 215)]
+    out = []
+    for path, label, top in rows:
+        hgt = 115
+        Y = lambda v: top + hgt - hgt * v / B
+        X = lambda t: x0 + (x1 - x0) * t / T
+        out.append(f'<rect x="{x0}" y="{top}" width="{x1-x0}" height="{hgt}" fill="none" stroke="{LINE}"/>')
+        out.append(f'<line x1="{x0}" y1="{Y(B/2):.1f}" x2="{x1}" y2="{Y(B/2):.1f}" stroke="{MUTED}" stroke-dasharray="2 4"/>')
+        out.append(f'<text x="{x0-10}" y="{top+12}" text-anchor="end" font-size="16" font-style="italic" fill="{MUTED}">full</text>')
+        out.append(f'<text x="{x0-10}" y="{top+hgt}" text-anchor="end" font-size="16" font-style="italic" fill="{MUTED}">empty</text>')
+        pts = " ".join(f"{X(t):.1f},{Y(min(max(v, 0), B)):.1f}" for t, v in enumerate(path))
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+        out.append(f'<text x="{x0}" y="{top-12}" font-size="19" fill="{INK}">{label}</text>')
+        if len(path) < T + 1:
+            t, v = len(path) - 1, min(max(path[-1], 0), B)
+            out.append(f'<circle cx="{X(t):.1f}" cy="{Y(v):.1f}" r="5" fill="{ENC}"/>')
+            out.append(f'<text x="{X(t)+10:.1f}" y="{Y(v)-8 if v > 0 else Y(v)-8:.1f}" font-size="17" font-style="italic" fill="{ENC}">{"runs empty" if v <= 0 else "overflows"}</text>')
+    out.append(f'<text x="{x0}" y="{H-12}" font-size="16" font-style="italic" fill="{MUTED}">the same knocks in both rows</text>')
+    out.append(f'<text x="{x1}" y="{H-12}" text-anchor="end" font-size="16" font-style="italic" fill="{MUTED}">time</text>')
+    body = svg(W, H, "".join(out), "Two runs of what a store holds under the same random knocks: without an answer it drifts until it runs empty; with cross answering hold it stays.")
+    cap = ("The same knocks, twice. Above, what flows out takes no notice of how full the store is, and the knocks add up until it runs dry. "
+           "Below, more flows out when it is fuller. Cross answers hold, and the store is still there.")
+    return fig(body, cap, n)
+
+FIGS["knocks"] = knocks
