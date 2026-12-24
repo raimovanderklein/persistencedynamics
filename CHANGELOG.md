@@ -5,6 +5,7 @@
 - Home opens "Everything is impermanent. So why does anything last?" and, after the tipper, answers "Because some things return": whatever lasts under knocks needs a cross that answers its hold, and pieces turn that answer into a round. New computed figure: the same knocks with and without an answer.
 - The big claim narrows to "everything that outlasts its own passing is a persistor, or is made of them" (home, persistor page, introduction, lineage, llms.txt).
 - "No regime is a resting state, so the cycle runs" corrected on home and in step 1: the point between the regimes can be a resting point; a thing goes round itself only when it cannot settle there.
+- The I Ching, the main inspiration, opens the answer on home as an epigraph and comes first on the lineage page.
 - Step 1 gains "Why lasting needs it", with the conditions, the limits (flame, bathtub, proton, orbit, tide pool) and the prior work.
 ## Unreleased
 - 2026-12-24: New share image (`site/og.png`): the water-tipper, stuck, with one line struck out. Replaces the hold and cross square.

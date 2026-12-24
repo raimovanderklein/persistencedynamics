@@ -4,6 +4,8 @@ Persistence Dynamics stands on work that approached the same question from many 
 
 <!-- fig:lineage -->
 
+**The I Ching**, the *Book of Changes*, compiled in China over the first millennium BCE, is the main inspiration for Persistence Dynamics. It builds every situation from two kinds of line, a solid one and a broken one. Pairs of lines give four images, old yang, young yin, old yin and young yang, which follow one another as a cycle in which one line changes at each step. Hold and cross, each active or latent, and the four regimes that follow one another one switch at a time, stand in that line of thought. The book's Great Appendix puts the question of this site in two sentences: "When a series of changes has run all its course, another change ensues. When it obtains free course, it will continue long." (James Legge's translation.) The likeness is ancestry, not evidence: the theory has to stand on its own derivations and tests.
+
 **Walter Cannon**, *The Wisdom of the Body* (1932), named homeostasis: the body holds its internal state steady by constant correction. Conservation, the homeostat, is that idea placed in a cycle.
 
 **Erwin Schrödinger**, *What is Life?* (1944), framed the puzzle: a living thing keeps its order by feeding on order from its surroundings and releasing disorder back. Structure is held through movement, not stillness. That is the problem the theory sets out to answer.

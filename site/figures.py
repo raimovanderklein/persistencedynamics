@@ -285,7 +285,8 @@ FIGS = {"waves": waves, "phase": phase, "dimensions": dimensions, "order": order
 
 
 def lineage(n):
-    rows = [("1932", "Cannon", "homeostasis", "Conservation"),
+    rows = [("BCE", "I Ching", "two lines, four images", "two operations, four regimes"),
+            ("1932", "Cannon", "homeostasis", "Conservation"),
             ("1944", "Schrödinger", "order from order", "the question"),
             ("1947", "Gray", "one-bit code", "the forced order"),
             ("1952", "Ashby", "the homeostat", "the regime types"),
@@ -308,7 +309,7 @@ def lineage(n):
         out.append(f'<text x="{W-20}" y="{y}" text-anchor="end" font-size="16" fill="{INK}">{pd}</text>')
         if i:
             out.append(f'<line x1="40" y1="{y-rh+9}" x2="{W-20}" y2="{y-rh+9}" stroke="{HAIR}"/>')
-    body = svg(W, H, "".join(out), "Ten predecessors and the part of Persistence Dynamics each one feeds.")
+    body = svg(W, H, "".join(out), "Eleven sources, from the I Ching on, and the part of Persistence Dynamics each one feeds.")
     return fig(body, "Where each tradition connects. Each line runs from an idea to the part of the theory it lives on in.", n)
 
 

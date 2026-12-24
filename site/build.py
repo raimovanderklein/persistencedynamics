@@ -283,7 +283,9 @@ def home(toc):
 </div>
 <div></div>
 </section>
-{section("Because some things return", f'''<p class="big">Everything passes. Most things run out. A few return before they do, and those are the things we still see.</p>
+{section("Because some things return", f'''<p style="font-style:italic;margin:0 0 4px">“When a series of changes has run all its course, another change ensues. When it obtains free course, it will continue long.”</p>
+<p class="note" style="margin:0 0 28px">The Book of Changes, the I Ching, Great Appendix, in James Legge’s translation. 窮則變，變則通，通則久. It is the main inspiration for Persistence Dynamics.</p>
+<p class="big">Everything passes. Most things run out. A few return before they do, and those are the things we still see.</p>
 <p>Nobody designed them. The world knocks things about, from both sides, without warning: a flood, a frost, a bad week. A store that takes no notice of how full it is drifts with the knocks until it runs dry or spills over. One that lets more go when it is full, and takes more in when it is low, rides them out.</p>
 {knocks_fig}
 <p>That answer is the first rule of the theory. <b>Cross follows hold</b>: what a thing lets go of follows what it keeps.</p>
@@ -315,7 +317,7 @@ def home(toc):
 <li><span>1</span><div><b>One vocabulary across fields.</b> A finding in one field gets a form that can be read in another.</div></li>
 <li><span>2</span><div><b>A theory that can fail.</b> Its predictions are numbers. Adjacent nested levels should contract by the same ratio, <i>d</i> = 1/φ ≈ 0.618. A cycling system fitted as a damped oscillator should lose amplitude at γ<i>T</i> ≈ 1.924 per cycle when it has four nested levels. Both hold if the levels are self-similar, and a robust measurement of another value disproves them. A third prediction needs no constant: because every threshold is a faster cycle firing, a faster rhythm's discharges should cluster at the four turning points of the slower one. <a href="/theory/#s8">How it could be wrong</a></div></li>
 </ol>''')}
-{section("Who", '''<p>Persistence Dynamics is developed by Raimo van der Klein at <a href="https://encounter.bio">Encounter</a>, which applies it to cancer. It was first published as a preprint on <a href="https://doi.org/10.5281/zenodo.20415561">Zenodo</a> in May 2026. It builds on a line of thinkers from Walter Cannon to C. S. Holling: <a href="/lineage/">what came before</a>.</p>
+{section("Who", '''<p>Persistence Dynamics is developed by Raimo van der Klein at <a href="https://encounter.bio">Encounter</a>, which applies it to cancer. It was first published as a preprint on <a href="https://doi.org/10.5281/zenodo.20415561">Zenodo</a> in May 2026. It builds on a line of thinkers from the I Ching to C. S. Holling: <a href="/lineage/">what came before</a>.</p>
 <p><a href="/about/">About the author and the paper →</a></p>''')}"""
     write("/", page("/", "Persistence Dynamics", DESC["/"], main,
                     full="Persistence Dynamics: The Internal Geometry of Dissipative-Autopoietic Systems"))
