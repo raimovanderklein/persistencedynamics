@@ -1,8 +1,10 @@
 # The persistor
 
-**Anything that persists by running is a persistor.** A cell, a flame, an immune response, a team, an institution: each keeps its shape the same way. It runs one cycle that creates the structure for its next cycle to build on. A persistor is a thing together with that cycle: a cell is a persistor because it runs it, and stops being one when it stops. The persistor is the unit of Persistence Dynamics.
+**Everything that outlasts its own passing is a persistor, or is made of them.** If it is still here while its parts move on, something in it is going round. A cell, an immune response, a team, an institution: each keeps its shape the same way. It runs one cycle that creates the structure for its next cycle to build on. A persistor is a thing together with that cycle: a cell is a persistor because it runs it, and stops being one when it stops. The persistor is the unit of Persistence Dynamics.
 
-It is a large claim. It says that what lasts, at every scale, is built from one repeating unit. The theory is set up so that the claim can be tested and could fail: [how it could be wrong](../theory/09-how-it-could-be-wrong.md).
+A flame looks still, but it is made of such cycles: a crowd of small rounds, each catching and burning out, out of step with the rest.
+
+It is a large claim. It says that what lasts against its own passing, at every scale, is built from one repeating unit. Why it should hold: in a world where everything passes and gets knocked about, whatever lasts needs a cross that answers its hold, and pieces turn that answer into a round ([why lasting needs it](../theory/01-the-two-operations.md)). Things that hardly pass, such as a proton, fall outside the argument. The theory is set up so that the claim can be tested and could fail: [how it could be wrong](../theory/09-how-it-could-be-wrong.md).
 
 ## A whole and a part
 

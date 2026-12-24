@@ -63,7 +63,7 @@ DESC = {
     "/": ("The internal geometry of systems that maintain themselves by running: two operations, "
           "four regimes in a forced order, closure, and recursion across scales."),
     "/persistor/": ("The persistor is the unit of Persistence Dynamics: one cycle that creates the structure for the next. "
-                    "Anything that persists by running is a persistor."),
+                    "Everything that outlasts its own passing is a persistor, or is made of them."),
     "/theory/": ("How a persistor works, in eight steps: hold and cross, four regimes, the forced order, closure, "
                  "cycles inside cycles, and how the theory could be wrong."),
     "/lineage/": ("What Persistence Dynamics builds on, from Cannon, Schrödinger and Prigogine to Maturana and Varela, "
@@ -268,10 +268,12 @@ def home(toc):
     for name, span, steps in EXAMPLES:
         cells = "".join(f'<div class="cy-c" style="border-color:{c}"><span class="cy-n cy-m">{n}</span>{t}</div>' for (n, c, _), t in zip(REGS, steps))
         grids += f'<p class="cy-t"><b>{name}</b>, {span}</p><div class="cycle">{cells}</div>'
-    square_fig = FIGS["square"](1)
-    yields_fig = FIGS["yields"](2)
+    knocks_fig = FIGS["knocks"](1)
+    square_fig = FIGS["square"](2)
+    yields_fig = FIGS["yields"](3)
     main = f"""<section class="home-top" style="padding-top:52px">
-<h1 class="thesis">Why does anything last?</h1>
+<p class="lede" style="margin:0 0 6px">Everything is impermanent.</p>
+<h1 class="thesis">So why does anything last?</h1>
 {TIPPER}
 </section>
 <section class="sec row">
@@ -281,12 +283,20 @@ def home(toc):
 </div>
 <div></div>
 </section>
-{section("Anything that persists by running is a persistor", '''<p class="big">A cell, a flame, an immune response, a team: each keeps its shape the same way. It runs one cycle that creates the structure for its next cycle to build on.</p>
-<p>That cycle is the <b>persistor</b>, the unit of the theory. Persistors sit inside persistors, from a molecule to an institution. It is a large claim, and the theory is built so that it can be tested and could fail.</p>
+{section("Because some things return", f'''<p class="big">Everything passes. Most things run out. A few return before they do, and those are the things we still see.</p>
+<p>Nobody designed them. The world knocks things about, from both sides, without warning: a flood, a frost, a bad week. A store that takes no notice of how full it is drifts with the knocks until it runs dry or spills over. One that lets more go when it is full, and takes more in when it is low, rides them out.</p>
+{knocks_fig}
+<p>That answer is the first rule of the theory. <b>Cross follows hold</b>: what a thing lets go of follows what it keeps.</p>
+<p>Then the pieces. Water comes in drops, food in bites, people one at a time. A thing made of pieces has only so many states, so a thing that keeps going must come back to where it was. Lasting turns into a round.</p>
+<p>Sometimes you cannot see the round. A flame looks still. It is a crowd of small rounds, each catching and burning out, out of step with the rest. Sometimes the thing goes round itself, because it cannot stop halfway. The bamboo is never half tipped.</p>
+<p>What hardly passes needs none of this. A proton has sat unchanged for the age of the universe. The theory is about everything else.</p>
+<p class="note">How exact this is. The first step is proven and checked by computer: whatever stays in a finite room under every run of knocks has a cross, the net flow out, that answers its hold. It says that cross must answer, not how strongly or how late. The round needs things to come in pieces. A round of the thing itself needs that it cannot rest in the middle. Each step is known on its own, and the rest of the theory does not follow from them. <a href="/theory/#s1">The derivation and its limits</a></p>''')}
+{section("What lasts is made of persistors", '''<p class="big">If it is still here while its parts move on, something in it is going round.</p>
+<p>A cell, an immune response, a team: each keeps its shape by running one cycle that creates the structure for the next. That cycle is the <b>persistor</b>, the unit of the theory. Everything that outlasts its own passing is a persistor, or is made of them. Persistors sit inside persistors, from a molecule to an institution. It is a large claim, and the theory is built so that it can be tested and could fail.</p>
 <p><a href="/persistor/">The persistor →</a></p>''')}
 {section("Cross follows hold", f'''<p class="big">A persistor does two things. It <b>holds</b>: it keeps what it has gathered. It <b>crosses</b>: it reaches beyond itself to engage something else. The two are not independent switches. Cross follows hold, and spends it.</p>
 <p>At any moment each operation is either active or latent, and each acts on the other. While hold is active, it raises cross. While cross is active, it empties hold. While hold is latent, cross fades. While cross is latent, hold refills. Hold feeds cross and cross consumes hold. That opposition is what keeps a persistor turning, and it is the dynamic in Persistence Dynamics.</p>
-<p>In every regime two of these relations are at work, and one of the two operations is being pushed across its midline. No regime is a resting state, so the cycle runs.</p>''')}
+<p>In every regime two of these relations are at work, and one of the two operations is being pushed across its midline. No regime is a place to rest. The middle is: hold and cross both level, loss and refill in balance. A persistor goes round itself only when it cannot settle there, as the bamboo cannot. Otherwise its rounds run one level down.</p>''')}
 {section("Four regimes, one order", f'''<p>Two operations, each active or latent, give four combinations: the four <b>regimes</b>. A persistor always runs through them in the same order. Here is the same cycle in two systems that run at very different speeds.</p>
 </div><div></div></div><div class="row"><div></div><div class="cywrap">{grids}<p class="note" style="margin-top:6px">Encounter, with both operations latent, is not idle: the system is no longer gathering or building, because it is in contact. Between each regime and the next is a threshold: one operation turns at its extreme, a capacitor firing, and the other switches. Potentiality is the loading regime, and its threshold fires when cross turns at its peak, which opens Construction. The four turning points are points of no return: the operation that has just switched cannot switch back, because the one that pushed it is still on the same side of its midline. After Conservation the round closes, and what it releases becomes the material of the next Potentiality.</p></div><div></div></div><div class="row"><div></div><div>
 <p style="margin-top:24px"><a href="/theory/">How it works, step by step →</a></p>''')}
@@ -295,7 +305,7 @@ def home(toc):
 {square_fig}
 <p>What a cycle produces is the area its loop encloses on this square. Going once round, one switch at a time, encloses all of it. A shortcut across the diagonal, where both operations switch at once, skips a regime and encloses half. An order that crosses its own path encloses nothing, and the same loop run backwards consumes what the forward loop produces. Of the six orders that visit all four regimes, only one produces the full amount.</p>
 {yields_fig}
-<p>The loop runs this way round because cross follows hold. Run backwards, hold would have to follow cross. When each operation answers the other in proportion and nothing leaks, the relations give two waves of the same period, cross a quarter of a period behind hold.</p>
+<p>The loop runs this way round because cross follows hold. Run backwards, hold would have to follow cross. When each operation answers the other in proportion and nothing is lost, the relations give two waves of the same period, cross a quarter of a period behind hold.</p>
 <p>A second argument, independent of the first, gives the same order. Each regime produces what the next one consumes. Potentiality gathers the material that Construction builds from. Construction delivers the forms that Encounter brings into contact. Encounter leaves the outcomes that Conservation keeps, and Conservation releases the material the next Potentiality gathers.</p>
 <p>These are derivations, small calculations on the two operations, not measurements. Any two quantities that rise and fall a quarter turn apart pass through four regimes in this order, so seeing four regimes is not evidence on its own. What a measurement can test is the direction, and only when hold and cross are assigned by a rule written down before the data is read. Swap the two labels and the loop runs the other way.</p>
 <p><a href="/theory/#s4">Why this order, in full →</a></p>''')}
@@ -347,7 +357,7 @@ def main():
         "# Persistence Dynamics\n\n> A theory of what makes things last. Two operations (hold, cross), each active or latent, give four regimes "
         "(Potentiality, Construction, Encounter, Conservation) in one forced order. The unit is the persistor, "
         "a holon in Koestler's sense: one cycle that creates the structure for the next. Every closed cycle is one part of a larger one.\n\n"
-        f"- [The persistor]({SITE}/persistor/): the unit of the theory; anything that persists by running is a persistor\n- [The theory]({SITE}/theory/): how a persistor works, in eight steps, and how it could be wrong\n"
+        f"- [The persistor]({SITE}/persistor/): the unit of the theory; everything that outlasts its own passing is a persistor, or is made of them\n- [The theory]({SITE}/theory/): how a persistor works, in eight steps, and how it could be wrong\n"
         f"- [What came before]({SITE}/lineage/): the traditions the theory builds on\n- [About]({SITE}/about/): Raimo van der Klein, Encounter, and the paper (Zenodo, doi:10.5281/zenodo.20415561)\n")
     (OUT / "404.html").write_text(page("/404/", "Not found", "Page not found.", index=False, main=
         '<section class="sec row"><div></div><div><h1 class="thesis">This page does not persist.</h1>'

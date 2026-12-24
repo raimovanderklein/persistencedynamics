@@ -18,7 +18,7 @@ Persistence Dynamics stands on work that approached the same question from many 
 
 **Stafford Beer**, *Brain of the Firm* (1972) and *The Heart of Enterprise* (1979), built the Viable System Model on a recursion theorem: any viable system contains viable systems and is contained in one. That is the nesting of persistors, every persistor inside one and containing others. Beer gave the recursion for organisations; Persistence Dynamics gives the cycle each level runs and the ratio between levels.
 
-**Ilya Prigogine**, Nobel Prize in Chemistry 1977, showed that structures far from equilibrium organise themselves by dissipating energy: the flame, the convection cell, the living organism. Persistence Dynamics treats every persisting system as such a structure and asks what cycle runs inside it.
+**Ilya Prigogine**, Nobel Prize in Chemistry 1977, showed that structures far from equilibrium organise themselves by dissipating energy: the flame, the convection cell, the living organism. Persistence Dynamics treats every system that outlasts its own passing as such a structure and asks what cycle runs inside it.
 
 **Humberto Maturana and Francisco Varela**, *Autopoiesis and Cognition* (1980), defined the living system as one that produces the components that produce it. That self-referential closure is the closure of the cycle: what Conservation releases becomes what the next Potentiality gathers.
 
