@@ -35,7 +35,7 @@ CITE = ('<p>Cite as: van der Klein, R. (2026). <i>Persistence Dynamics: The Inte
 DOI = "10.5281/zenodo.20415561"
 AUTHOR = "Raimo van der Klein"
 OG_IMAGE = f"{SITE}/og.png"
-OG_ALT = "Persistence Dynamics: the four regimes as the corners of the hold and cross square."
+OG_ALT = "Four things keep this going. Take one away. A bamboo water-tipper, stuck, with one of its four lines struck out."
 PAPER = {
     "@type": "ScholarlyArticle", "@id": f"https://doi.org/{DOI}",
     "name": "Persistence Dynamics: The Internal Geometry of Dissipative-Autopoietic Systems",
