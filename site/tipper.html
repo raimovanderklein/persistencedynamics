@@ -1,0 +1,149 @@
+<style>.tipper{--water:#2A6F97;--bam:#66752B;--out:#C8321A;margin-top:26px;
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:center}
+svg{display:block;width:100%;height:auto;overflow:visible}
+#rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+#rules li{border-bottom:1px solid var(--line)}
+#rules button{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline;width:100%;padding:12px 0;min-height:56px}
+#rules b{font-weight:400;font-size:24px;line-height:1.2;color:var(--ink)}
+#rules i{grid-column:1;color:var(--muted);font-size:17px;line-height:1.35}
+#rules span{grid-column:2;grid-row:1;font-size:16px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+#rules [aria-checked=false] b{text-decoration:line-through;text-decoration-color:var(--out);text-decoration-thickness:2px;color:var(--muted)}
+#rules [aria-checked=false] span{color:var(--out);text-decoration-color:currentColor}
+@media(hover:hover){#rules button:hover span{color:var(--out);text-decoration-color:currentColor}}
+#say{font-size:21px;line-height:1.35;color:var(--ink);min-height:2.7em;margin:16px 0 0}
+.tools{display:flex;gap:26px;font-size:16px;color:var(--muted)}
+.tools button{min-height:44px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.waves{border-top:1px solid var(--ink);margin-top:clamp(14px,2vw,28px);padding-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:2px 28px;font-size:17px;margin:0 0 6px;max-width:none}
+#wv{height:150px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(28px,5vw,80px);align-items:center}
+.sq{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto;border:1px solid var(--ink);display:grid;grid-template:1fr 1fr/1fr 1fr}
+.sq div{padding:12px 14px;font-size:16px;line-height:1.35;color:var(--soft);display:flex;flex-direction:column}
+.sq div:nth-child(odd){border-right:1px solid var(--line)}.sq div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.sq div:nth-child(n+3){justify-content:flex-end}.sq div:nth-child(even){text-align:right}
+.sq b{font-weight:400;font-size:20px;color:var(--ink)}
+.sq .at b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--c)}
+.sq svg{position:absolute;inset:0;height:100%;pointer-events:none}
+@media(max-width:820px){
+.top,.two{grid-template-columns:minmax(0,1fr)}
+#rules button{padding:7px 0;min-height:52px}#rules b{font-size:20px}#rules i{font-size:16px}
+#say{font-size:19px;margin-top:10px}
+.sc{max-width:560px;margin:0 auto;width:100%}
+.sq div{padding:9px 10px;font-size:15px}.sq b{font-size:18px}
+}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ask{font-size:27px;line-height:1.25;color:var(--ink);margin:0 0 14px}
+.two{margin-top:80px}
+.two h2{font-size:32px;line-height:1.2;margin:0 0 20px}
+}
+@media(max-width:1000px){.home-top{padding-top:34px!important}.tipper .ask{font-size:23px}}</style>
+<div class="tipper">
+<p class="ask">Four things keep this going. Take one away.</p>
+<div class="top">
+<div class="sc"><svg id="sc" viewBox="20 14 440 306" role="img" aria-label="A bamboo tube on a pivot fills from a spout, tips, pours into a basin and swings back.">
+<rect x="20" y="288" width="196" height="32" fill="var(--water)" opacity=".28"/><path d="M20 288H216" stroke="var(--water)" stroke-width="1.5"/>
+<path d="M216 320V284q0-6 7-6H460" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+<path id="stone" d="M306 278q2-32 32-39q32-5 54 7q18 10 20 32z" fill="#CFC8BA" stroke="var(--ink)" stroke-width="1.6"/>
+<path d="M20 34H100l9 14H20z" fill="#C3C98F" stroke="var(--ink)" stroke-width="1.6"/><path d="M62 34v14" stroke="var(--ink)"/>
+<path id="fall" fill="var(--water)" opacity=".75"/><path id="pour" fill="none" stroke="var(--water)" stroke-linecap="round" opacity=".75"/>
+<g fill="none" stroke="var(--paper)" stroke-linecap="round" opacity=".7"><path id="f2" stroke-width="1.6" stroke-dasharray="9 31"/><path id="o2" stroke-width="1.6" stroke-dasharray="7 27"/></g>
+<g fill="none" stroke="var(--water)" stroke-width="1.4"><ellipse id="e0" cy="291"/><ellipse id="e1" cy="291"/></g>
+<g id="p1" stroke="var(--out)" stroke-width="7" stroke-linecap="round"><path/></g>
+<g id="p3" stroke="var(--out)" stroke-width="7" stroke-linecap="round"><path/></g>
+<path d="M243 278V150M257 278V150" stroke="var(--ink)" stroke-width="1.6"/>
+<g id="tube"><path d="M-172 21L-134 -21H112V21Z" fill="#DDE0B4"/><path d="M0 -21H112V21H0Z" fill="#B9C07E"/></g>
+<path id="water" fill="var(--water)"/>
+<g id="tube2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"><path d="M-172 21L-134 -21H112V21Z"/><path d="M0 -21V21M5 -21V21M84 -21V21M89 -21V21" stroke-width="1.4"/><path id="plug" d="M-180 24L-137 -24L-127 -17L-168 27Z" fill="var(--out)" stroke="none"/></g>
+<circle cx="250" cy="170" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+<path id="cap" d="M99 29h9l10 23H99z" fill="var(--out)"/>
+</svg></div>
+<div>
+<ul id="rules"></ul>
+<p id="say" aria-live="polite"></p>
+<div class="tools"><button id="play">Pause</button><button id="snd">Turn sound on</button></div>
+</div>
+</div>
+<div class="waves">
+<p class="key"><span style="color:var(--water)">Hold: the water it has gathered</span><span style="color:var(--bam)">Cross: how far it tips</span></p>
+<svg id="wv" role="img" aria-label="Hold and cross over the last few rounds, as two waves."></svg>
+</div>
+
+<div class="two">
+<div>
+<h2>Each line is the only way out of one place</h2>
+<p>Call the water <i>hold</i>: what has been gathered. Call the tipping <i>cross</i>: reaching out beyond itself. Each is either active or, for now, latent. That gives four places to be.</p>
+<p>The tipper visits them in one order, and from each place only one line leads on. Remove that line and it stays there. The other three still work, and they can’t help.</p>
+<p>So in this loop, where it gets stuck tells you which line is missing.</p>
+</div>
+<div class="sq" id="sq"></div>
+</div>
+</div>
+<script>{
+const $=i=>document.getElementById(i),set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const R=[['Water tips the bamboo.','Hold raises cross.'],['Tipping pours the water out.','Cross empties hold.'],['Emptied, it swings back.','While hold is latent, cross fades.'],['Upright, it fills again.','While cross is latent, hold refills.']];
+// The four relations. Hold (h) and cross (c) run from 0 to 1; above one half is active.
+const r=[1,1,1,1],s={h:.5,c:0};
+function step(s,r,dt){
+  const c=s.c-.5;
+  s.h+=dt*(c>0?(r[1]?-c:0):(r[3]?-c:0));
+  s.h=Math.min(1,Math.max(0,s.h));
+  const h=s.h-.5;
+  s.c+=dt*(h>0?(r[0]?h:0):(r[2]?h:0));
+  s.c=Math.min(1,Math.max(0,s.c));
+}
+const G=[ // regime, the rule that leads out of it, what being stuck there looks like
+ ['Potentiality','both active','pot',1,'Stuck: tipped, and still holding its water. Nothing leaves, so nothing new can come in.'],
+ ['Construction','hold latent, cross active','con',2,'Stuck: empty, and still tipped. New water runs straight off.'],
+ ['Encounter','both latent','enc',3,'Stuck: upright and ready, without enough water to tip it.'],
+ ['Conservation','hold active, cross latent','cons',0,'Stuck: full, and it never tips. The water just runs over.']];
+const at=()=>s.h>.5?(s.c>.5?0:3):(s.c>.5?1:2);
+const SPAN=17,DT=.06,RATE=.9;let hist=[],T=0,last=-1,marks=[],rounds=0,prev=at(),run=true,rising=false,ac=null;
+$('rules').innerHTML=R.map((x,i)=>`<li><button id="r${i}" role="switch" aria-checked="true"><b>${x[0]}</b><i>${x[1]}</i><span>Remove</span></button></li>`).join('');
+R.forEach((_,i)=>$('r'+i).addEventListener('click',()=>{r[i]=r[i]?0:1;marks.push([T,r[i]]);const b=$('r'+i);set(b,{'aria-checked':!!r[i]});b.lastChild.textContent=r[i]?'Remove':'Put back';if(!run)toggle();rounds=0;draw()}));
+$('sq').innerHTML=[0,1,3,2].map(i=>`<div id="g${i}" style="--c:var(--${G[i][2]})"><b>${G[i][0]}</b>${G[i][1]}</div>`).join('')+'<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="tr" fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle id="dot" r="2" fill="var(--ink)"/></svg>';
+function tick(d){ // d in seconds
+  for(let n=Math.ceil(d*RATE/.003),q=d*RATE/n;n--;)step(s,r,q);
+  T+=d;const g=at();if(g===0&&prev===3)rounds++;prev=g;
+  if(T-last>=DT){const p=hist[hist.length-1];hist.push([T,s.h,s.c]);last=T;while(hist[0][0]<T-SPAN)hist.shift();
+    if(p){const up=s.c>p[2]+1e-5;if(up&&!rising&&s.c<.05)knock();if(up)rising=true;else if(s.c<p[2]-1e-5)rising=false}}
+}
+function knock(){if(!ac||ac.state!=='running')return;const t=ac.currentTime;for(const[f,v,l]of[[620,.5,.09],[1480,.16,.04]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.8,t+l);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+l*2);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+l*2)}}
+$('snd').addEventListener('click',async()=>{const on=ac&&ac.state==='running';if(!ac)ac=new AudioContext();await(on?ac.suspend():ac.resume());$('snd').textContent=on?'Turn sound on':'Turn sound off';if(!on)knock()});
+function toggle(){run=!run;$('play').textContent=run?'Pause':'Play'}
+$('play').addEventListener('click',toggle);
+// Geometry of the tube: water is the part of the inside below a level line, sized to hold.
+const IN=[[-4,-18],[-133,-18],[-166,18],[-4,18]],area=p=>{let a=0;p.forEach((q,i)=>{const n=p[(i+1)%p.length];a+=q[0]*n[1]-n[0]*q[1]});return Math.abs(a/2)};
+const below=(p,y)=>{const o=[];p.forEach((a,i)=>{const b=p[(i+1)%p.length];if(a[1]>=y)o.push(a);if((a[1]>=y)!==(b[1]>=y)){const t=(y-a[1])/(b[1]-a[1]);o.push([a[0]+t*(b[0]-a[0]),y])}});return o};
+const ALL=area(IN);let W=600;
+function draw(){
+  const deg=26-45*s.c,a=deg*Math.PI/180,C=Math.cos(a),S=Math.sin(a),m=(x,y)=>[250+x*C-y*S,170+x*S+y*C];
+  const rot=`translate(250 170) rotate(${deg})`;set($('tube'),{transform:rot});set($('tube2'),{transform:rot});
+  const P=IN.map(q=>m(...q));let lo=0,hi=400;for(let i=0;i<16;i++){const y=(lo+hi)/2;area(below(P,y))>s.h*ALL*.94?lo=y:hi=y}
+  const w=s.h>.004?below(P,hi):[];set($('water'),{d:w.length>2?'M'+w.map(q=>q.map(v=>v.toFixed(1))).join('L')+'Z':''});
+  const u=m(-134,-21),v=m(-172,21),x=108,f=Math.min(1,Math.max(0,(x-v[0])/(u[0]-v[0]))),yb=v[1]+f*(u[1]-v[1]);
+  // Water is conserved in the drawing: what the tube doesn't take in runs off the lip with what it pours out.
+  const c=s.c-.5,flow=r[3]?.5:0,took=c<0&&r[3]&&s.h<1?-c:0,out=(c>0&&r[1]&&s.h>0?c:0)+flow-took;
+  set($('fall'),{d:flow?`M${x-3.5} 48L${x-2.5} ${yb+5}H${x+2.5}L${x+3.5} 48Z`:''});
+  const pour=out>.02?`M${v[0]+2} ${v[1]-3}q-7 1 -8 12V288`:'';set($('pour'),{d:pour,'stroke-width':1+out*11});
+  // Streaks and ripples only show that the water moves; they follow the same clock and stop with it.
+  set($('f2'),{d:flow?`M${x} 50V${yb}`:'','stroke-dashoffset':-T*150});set($('o2'),{d:out>.2?pour:'','stroke-dashoffset':-T*170});
+  for(const i of[0,1]){const z=(T*.8+i/2)%1;set($('e'+i),{cx:v[0]-6,rx:5+24*z,ry:1+4*z,opacity:out>.02?(1-z)*Math.min(1,out*3):0})}
+  const q=m(-66,21),t=m(38,21);set($('p1').firstChild,{d:r[0]?'':`M${q[0]} ${q[1]+4}V304`});set($('p3').firstChild,{d:r[2]?'':`M${t[0]} ${t[1]+4}V274`});
+  $('plug').style.display=r[1]?'none':'';$('cap').style.display=r[3]?'none':'';
+  const g=at(),stuck=!r[G[g][3]],any=r.includes(0);
+  const say=stuck?G[g][4]:any?'Still moving. Watch where it stops.':rounds?`Running. ${rounds} ${rounds>1?'rounds':'round'}.`:'Running.';
+  if($('say').textContent!==say)$('say').textContent=say;
+  for(let i=0;i<4;i++)$('g'+i).className=i===g?'at':'';
+  const X=t=>W-10-(T-t)/SPAN*(W-10),Y=z=>138-126*z,line=k=>hist.map(p=>X(p[0]).toFixed(1)+','+Y(p[k]).toFixed(1)).join(' ')+` ${W-10},${Y(s[k===1?'h':'c']).toFixed(1)}`;
+  marks=marks.filter(k=>k[0]>T-SPAN);
+  $('wv').innerHTML=`<path d="M0 75H${W}" stroke="var(--muted)" stroke-dasharray="2 4"/>`+marks.map(k=>`<path d="M${X(k[0]).toFixed(1)} 6V144" stroke="var(--${k[1]?'muted':'out'})" stroke-width="1.5"/>`).join('')+[[1,'water','h'],[2,'bam','c']].map(([k,l,z])=>`<polyline points="${line(k)}" fill="none" stroke="var(--${l})" stroke-width="2.6"/><circle cx="${W-10}" cy="${Y(s[z])}" r="5" fill="var(--${l})"/>`).join('');
+  const px=z=>(80-60*z).toFixed(2);
+  set($('tr'),{points:hist.map(p=>px(p[1])+','+px(p[2])).join(' ')+` ${px(s.h)},${px(s.c)}`});set($('dot'),{cx:px(s.h),cy:px(s.c)});
+}
+const ro=new ResizeObserver(()=>{W=$('wv').clientWidth||600;set($('wv'),{viewBox:`0 0 ${W} 150`});draw()});ro.observe($('wv'));
+for(let i=0;i<SPAN*50+60;i++)tick(.02);rounds=0;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)toggle();
+let was=0;const loop=now=>{const d=Math.min(.05,(now-was)/1000);was=now;if(run&&d>0){tick(d);draw()}requestAnimationFrame(loop)};
+draw();requestAnimationFrame(loop);
+}</script>
