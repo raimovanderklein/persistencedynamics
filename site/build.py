@@ -259,20 +259,25 @@ def section(title, inner, first=False):
     return f"""{wrap_open}<div class="row sec" style="{pad}"><div></div><div>{f'<h2 class="h2">{title}</h2>' if title else ''}{inner}</div><div></div></div>{wrap_close}"""
 
 
+TIPPER = (HERE / "tipper.html").read_text(encoding="utf-8")
+
+
 def home(toc):
     heads = "".join(f'<div class="cy-h" style="border-color:{c}"><span class="cy-n">{n}</span><span class="cy-b">{b}</span></div>' for n, c, b in REGS)
     grids = ""
     for name, span, steps in EXAMPLES:
         cells = "".join(f'<div class="cy-c" style="border-color:{c}"><span class="cy-n cy-m">{n}</span>{t}</div>' for (n, c, _), t in zip(REGS, steps))
         grids += f'<p class="cy-t"><b>{name}</b>, {span}</p><div class="cycle">{cells}</div>'
-    relations_fig = FIGS["relations"](1)
-    square_fig = FIGS["square"](2)
-    yields_fig = FIGS["yields"](3)
-    main = f"""<section class="sec row" style="padding-top:96px">
+    square_fig = FIGS["square"](1)
+    yields_fig = FIGS["yields"](2)
+    main = f"""<section class="home-top" style="padding-top:52px">
+<h1 class="thesis">Why does anything last?</h1>
+{TIPPER}
+</section>
+<section class="sec row">
 <div></div>
 <div>
-<h1 class="thesis">Why does anything last?</h1>
-<p class="lede">A cell, a flame, an immune response, a team: each keeps its shape while the world around it runs down. Erwin Schrödinger asked how in 1944. Ilya Prigogine and then Humberto Maturana and Francisco Varela showed which kinds of system can do it. None of them described the cycle that runs inside such a system. Persistence Dynamics does.</p>
+<p class="lede" style="margin-top:0">A cell, a flame, an immune response, a team: each keeps its shape while the world around it runs down. Erwin Schrödinger asked how in 1944. Ilya Prigogine and then Humberto Maturana and Francisco Varela showed which kinds of system can do it. None of them described the cycle that runs inside such a system. Persistence Dynamics does.</p>
 </div>
 <div></div>
 </section>
@@ -281,7 +286,6 @@ def home(toc):
 <p><a href="/persistor/">The persistor →</a></p>''')}
 {section("Cross follows hold", f'''<p class="big">A persistor does two things. It <b>holds</b>: it keeps what it has gathered. It <b>crosses</b>: it reaches beyond itself to engage something else. The two are not independent switches. Cross follows hold, and spends it.</p>
 <p>At any moment each operation is either active or latent, and each acts on the other. While hold is active, it raises cross. While cross is active, it empties hold. While hold is latent, cross fades. While cross is latent, hold refills. Hold feeds cross and cross consumes hold. That opposition is what keeps a persistor turning, and it is the dynamic in Persistence Dynamics.</p>
-{relations_fig}
 <p>In every regime two of these relations are at work, and one of the two operations is being pushed across its midline. No regime is a resting state, so the cycle runs.</p>''')}
 {section("Four regimes, one order", f'''<p>Two operations, each active or latent, give four combinations: the four <b>regimes</b>. A persistor always runs through them in the same order. Here is the same cycle in two systems that run at very different speeds.</p>
 </div><div></div></div><div class="row"><div></div><div class="cywrap">{grids}<p class="note" style="margin-top:6px">Encounter, with both operations latent, is not idle: the system is no longer gathering or building, because it is in contact. Between each regime and the next is a threshold: one operation turns at its extreme, a capacitor firing, and the other switches. Potentiality is the loading regime, and its threshold fires when cross turns at its peak, which opens Construction. The four turning points are points of no return: the operation that has just switched cannot switch back, because the one that pushed it is still on the same side of its midline. After Conservation the round closes, and what it releases becomes the material of the next Potentiality.</p></div><div></div></div><div class="row"><div></div><div>
@@ -307,7 +311,7 @@ def home(toc):
                     full="Persistence Dynamics: The Internal Geometry of Dissipative-Autopoietic Systems"))
 
 # Each page and the files it is built from, for the sitemap's lastmod.
-SOURCES = {"/": ["site/build.py", "site/figures.py"], "/persistor/": ["persistor/README.md"],
+SOURCES = {"/": ["site/build.py", "site/figures.py", "site/tipper.html"], "/persistor/": ["persistor/README.md"],
            "/theory/": [f"theory/{s}.md" for s in THEORY] + ["site/figures.py"],
            "/lineage/": ["theory/08-what-came-before.md"], "/about/": ["about/README.md"]}
 
