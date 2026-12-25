@@ -1,5 +1,12 @@
 # Changelog
 
+
+## 2026-12-25: Something returns
+
+- Home: a round closes when something returns to what let go, at least a signal. Coffee cooling against a flame, and "All dissipative systems spend. Persistors are the ones where something returns."
+- Home: the bamboo keeps its own time; the capacitor is where a persistor's rhythm comes from.
+- Home: a persistor keeps material and form; form can be handed on and kept.
+- The cycle closes: closure defined by the return; 1/φ stated as a conjecture.
 ## 2026-12-24: Everything is impermanent
 
 - Home opens "Everything is impermanent. So why does anything last?" and, after the tipper, answers "Because some things return": whatever lasts under knocks needs a cross that answers its hold, and pieces turn that answer into a round. New computed figure: the same knocks with and without an answer.
