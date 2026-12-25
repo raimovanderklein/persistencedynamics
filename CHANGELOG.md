@@ -7,6 +7,7 @@
 - Home: the bamboo keeps its own time; the capacitor is where a persistor's rhythm comes from.
 - Home: a persistor keeps material and form; form can be handed on and kept.
 - The cycle closes: closure defined by the return; 1/φ stated as a conjecture.
+- Home no longer lists the golden-ratio numbers or the turning-point prediction; it names what would break each rule. Both stay on "How it could be wrong".
 ## 2026-12-24: Everything is impermanent
 
 - Home opens "Everything is impermanent. So why does anything last?" and, after the tipper, answers "Because some things return": whatever lasts under knocks needs a cross that answers its hold, and pieces turn that answer into a round. New computed figure: the same knocks with and without an answer.
