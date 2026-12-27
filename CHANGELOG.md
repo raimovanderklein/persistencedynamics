@@ -9,7 +9,7 @@
 - Five new pages under the theory: a pacemaker cell, an immune response, a massive star, star generations and the five conditions. Each is linked from its step and from a plate of small drawings on home.
 - The bamboo: hold is now its upright position and cross the water that loads against it, so that filling up to the tipping point is Potentiality, as in the heart cell. The movement is unchanged; the four sentences now start with the filling. New share image to match. Hold is green and cross is blue on every page.
 - Step 3 says that cross is what loads and hold is what gives way.
-- Step 6 is now "Each cycle builds on the last": generations first, levels following from them.
+- Step 6 is now "Each cycle builds on the last": generations first, levels following from them. Step 7 and the persistor page say the same.
 
 ## 2026-12-27: Phone navigation
 
