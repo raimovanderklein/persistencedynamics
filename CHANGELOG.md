@@ -1,6 +1,10 @@
 # Changelog
 
 
+
+## 2026-12-27: Persistence is change, organised
+
+- Home opens with the line from *Riding Change*: "Persistence is not stillness. Persistence is change, organised." under "Everything is impermanent", with the tipper right after it. The section after the tipper is now headed "Why anything lasts".
 ## 2026-12-25: Something returns
 
 - Home: a round closes when something returns to what let go, at least a signal. Coffee cooling against a flame, and "All dissipative systems spend. Persistors are the ones where something returns."

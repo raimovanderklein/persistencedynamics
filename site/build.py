@@ -273,7 +273,8 @@ def home(toc):
     yields_fig = FIGS["yields"](3)
     main = f"""<section class="home-top" style="padding-top:52px">
 <p class="lede" style="margin:0 0 6px">Everything is impermanent.</p>
-<h1 class="thesis">So why does anything last?</h1>
+<h1 class="thesis">Persistence is not stillness.<br>Persistence is change, organised.</h1>
+<p style="margin:12px 0 0;font-size:15px;color:#6B655B">From <i>Riding Change</i>, by Raimo van der Klein.</p>
 {TIPPER}
 </section>
 <section class="sec row">
@@ -283,7 +284,7 @@ def home(toc):
 </div>
 <div></div>
 </section>
-{section("Because some things return", f'''<p style="font-style:italic;margin:0 0 4px">“When a series of changes has run all its course, another change ensues. When it obtains free course, it will continue long.”</p>
+{section("Why anything lasts", f'''<p style="font-style:italic;margin:0 0 4px">“When a series of changes has run all its course, another change ensues. When it obtains free course, it will continue long.”</p>
 <p class="note" style="margin:0 0 28px">The Book of Changes, the I Ching, Great Appendix, in James Legge’s translation. 窮則變，變則通，通則久. It is the main inspiration for Persistence Dynamics.</p>
 <p class="big">Everything passes. Most things run out. A few return before they do, and those are the things we still see.</p>
 <p>Nobody designed them. The world knocks things about, from both sides, without warning: a flood, a frost, a bad week. A store that takes no notice of how full it is drifts with the knocks until it runs dry or spills over. One that lets more go when it is full, and takes more in when it is low, rides them out.</p>
