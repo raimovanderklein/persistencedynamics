@@ -1,0 +1,64 @@
+<div class="fx" id="beat">
+<h1 class="ask">A threshold keeps the heart from settling</h1>
+<div class="top">
+<div class="pic"><canvas role="img" aria-label="A pacemaker cell with a steady inflow, calcium gates and potassium gates"></canvas><p class="cap">The membrane of a pacemaker cell. Green: the negative charge that keeps it at rest. Blue: positive charge coming in, which cancels it. The gates move as the model computes them.</p></div>
+<div>
+<ul class="rules"></ul>
+<label class="slide" style="margin-top:16px">Steady inflow<input type="range" min="41" max="75" step="0.5" value="45"></label>
+<p class="say" aria-live="polite"></p>
+<div class="tools"></div>
+</div>
+</div>
+<div class="rec"><p><span style="color:var(--bam)">Hold: the resting state, negative inside</span> <span style="color:var(--water)">Cross: the pull inward, as the potassium gates close</span></p><canvas data-px="190" role="img" aria-label="Hold and cross over time, with the regimes"></canvas></div>
+<div class="after">
+<h2>The reading</h2>
+<div>
+<dl>
+<div><dt>Level</dt><dd>The membrane of one cell. One round is one beat.</dd></div>
+<div><dt>Hold</dt><dd>The resting state of the membrane, negative on the inside. It is what gives way when the cell fires.</dd></div>
+<div><dt>Cross</dt><dd>The pull inward. It grows as the potassium gates close, and it is what loads against the resting state.</dd></div>
+<div><dt>What returns</dt><dd>The resting state. The open gates restore it because the cell has fired, and without it there is nothing to fire from.</dd></div>
+</dl>
+<p>No clock in the cell sets the beat. At rest the potassium gates close, and the steady inflow gains on the outflow. Positive charge gathers slowly and wears the resting state down. That slow stretch is Potentiality, the capacitor, and it takes up most of the beat. At its end the cell fires. The gates then open, the pull inward fades, and the cell is brought back to rest.</p>
+<p>The four relations are not enough for a rhythm. With all four intact and the threshold removed, hold and cross meet halfway and stay there: inflow and outflow balance, and the cell is silent. The threshold makes that middle unstable. Near it, calcium gates spring open and carry the cell past the point where it could balance. A persistor goes round itself only when it cannot rest in the middle, and here the threshold is the reason it cannot.</p>
+<p>Remove one of the four relations instead, and the cell stops, as a rule in the one regime that relation leads out of. There is an exception. The first and third relations move the gates, and if one is removed while the gates are moving, they can freeze partly open. The cell then stops where it is.</p>
+<p class="note">What this does and does not show. Any two quantities that chase each other pass through four phases in a fixed order, so the order seen here is no evidence for the theory. The relations do not settle the names either: four ways of assigning hold and cross satisfy all of them, each a quarter turn from the next. We chose the one that puts the slow loading and its threshold in Potentiality, as the theory requires. What the model adds is that the cell falls silent without its threshold.</p>
+<p class="note">The fit is partial. In this model the loading begins to speed itself up about halfway through Potentiality; the theory puts that turn at the end. We removed each relation at 200 moments spread over a beat, at 60 beats per minute. The second and fourth always stopped the cell in the expected regime, the third in 98 of 100 cases and the first in 86.</p>
+<p class="note">The model is by Catherine Morris and Harold Lecar (1981). It was written for barnacle muscle and has two variables; a heart cell has many more currents. It is slowed here to the pace of a heart.</p>
+</div>
+</div>
+</div>
+<script>{
+const {C,cl,mix,rnd,dot,text,say,picture,piece,switches,traces,regime,REG}=Feel,root=document.getElementById('beat'),q=s=>root.querySelector(s),cs=root.querySelectorAll('canvas');
+// Morris-Lecar, parameters after Rinzel and Ermentrout. One second on the page is 100 ms in the model.
+const mi=V=>.5*(1+Math.tanh((V+1.2)/18)),wi=V=>.5*(1+Math.tanh((V-12)/17.4)),lam=V=>.0667*Math.cosh((V-12)/34.8);
+const VM=-10,WM=.22,on=[1,1,1,1,1],hist=[];let V=-30,w=.01,I=45,T=0,m=0,rest=null,cr=[],fl=0,fo=0,fc=0;
+// Hold is the resting state (V below its middle), cross the pull inward (potassium gates less than half open).
+const hold=()=>V<VM?.5+.5*cl((VM-V)/38):.5-.5*cl((V-VM)/45),cross=()=>w<WM?1-.5*w/WM:.5-.5*cl((w-WM)/.25);
+const balance=()=>{let a=-60,b=40;for(let i=0;i<40;i++){const v=(a+b)/2;(I-2*(v+60)-4*mi(v)*(v-120)-8*wi(v)*(v+84)>0)?a=v:b=v}return mi(a)};
+function step(d){T+=d;for(let k=0;k<Math.ceil(d*100/.1);k++){const dt=d*100/Math.ceil(d*100/.1),h=V>VM,c=w>WM; // h: fired, c: gates open
+  m=on[4]?mi(V):balance();
+  let dV=(I-2*(V+60)-4*m*(V-120)-8*w*(V+84))/20,dw=lam(V)*(wi(V)-w);
+  if(!on[0]&&!h&&dw<0)dw=0;if(!on[1]&&!c&&!h&&dV>0)dV=0;if(!on[2]&&h&&dw>0)dw=0;if(!on[3]&&c&&dV<0)dV=0;
+  const V0=V;V+=dV*dt;w+=dw*dt;if(V0<VM&&V>=VM){cr.push(T);if(cr.length>3)cr.shift()}}
+  fl+=d*(I/45);fo+=d*w*5;fc+=d*m*3;hist.push([T,hold(),cross()]);while(hist[0][0]<T-6)hist.shift()}
+const X=220,Y=150,RX=112,RY=88;
+const gate=(x,a,o,col)=>{const px=X+Math.cos(a)*RX,py=Y+Math.sin(a)*RY;x.save();x.translate(px,py);x.rotate(Math.atan2(Math.sin(a)/RY,Math.cos(a)/RX));x.fillStyle=C.paper;x.fillRect(-7,-17,14,34);for(const s of[-1,1]){x.fillStyle=col;x.fillRect(-6,s>0?mix(0,9,o):-mix(0,9,o)-9,12,9)}x.restore()};
+const flow=(x,a,f,dir,n,al,col)=>{for(let i=0;i<n;i++){const z=((f+i/n)%1+1)%1,r=dir>0?mix(1.55,.72,z):mix(.72,1.55,z);x.globalAlpha=al*Math.min(1,z*6,(1-z)*6);dot(x,X+Math.cos(a)*RX*r,Y+Math.sin(a)*RY*r,3.4,col)}x.globalAlpha=1};
+const pic=picture(cs[0],310,(x,p)=>{
+  x.beginPath();x.ellipse(X,Y,RX,RY,0,0,7);x.fillStyle='#F0EBDF';x.fill();x.strokeStyle=C.ink;x.lineWidth=2.4;x.stroke();
+  const n=Math.round(hold()*64);x.strokeStyle=C.bam;x.lineWidth=2.4;for(let i=0;i<n;i++){const r=Math.sqrt((i+.5)/66)*.78,a=i*2.39996,px=X+Math.cos(a)*r*RX,py=Y+Math.sin(a)*r*RY;x.beginPath();x.moveTo(px-4,py);x.lineTo(px+4,py);x.stroke()}
+  gate(x,Math.PI,.45,C.soft);gate(x,-Math.PI/2,cl(m*1.1),on[4]?C.ochre:C.out);gate(x,0,cl(w*2.2),C.soft);
+  flow(x,Math.PI,fl*.8,1,3,1,C.water);flow(x,-Math.PI/2,fc*.6,1,3,cl(m*2.2-.15),C.water);flow(x,0,fo,-1,5,cl(w*4),C.soft);
+  text(x,p,'steady',4,Y+44,{px:16,c:C.soft});text(x,p,'inflow',4,Y+66,{px:16,c:C.soft});text(x,p,on[4]?'calcium gates':'calcium gates, fixed',X+18,34,{px:16,c:C.soft});text(x,p,'potassium',436,Y+44,{px:16,c:C.soft,a:'right'});text(x,p,'gates',436,Y+66,{px:16,c:C.soft,a:'right'});
+});
+const why=['The cell has fired. The gates are open, and outflow brings it back.','The cell is back at rest, and its gates are closing.','The cell fires. Its resting state is gone, and the gates begin to open.','The gates are closed, and charge gathers toward the threshold.'];
+const stop=[[1,'The cell is at rest, but its gates stay open, and nothing can gather.'],[3,'The gates are closed, but no charge gathers. The threshold is never reached.'],[2,'The cell has fired, but its gates never open.'],[0,'The gates are open, but the cell does not come back to rest.']];
+const half={0:3,2:0},frozen='The gates froze partly open, and inflow and outflow balance.';
+const me=piece(root,{step(d){step(d);const g=regime(hold(),cross()),k=on.slice(0,4).indexOf(0),l=hist.length>60?hist[hist.length-60]:null,still=l&&Math.abs(l[1]-hold())+Math.abs(l[2]-cross())<.012;
+  const st=stop.find((s,i)=>!on[i]&&s[0]===g);
+  say(q('.say'),st&&still?`Stopped in ${REG[g]}. ${st[1]}`:still&&half[k]===g?`Stopped in ${REG[g]}. ${frozen}`:!on[4]&&still?'At rest in the middle. Inflow and outflow balance, and there is no beat.':k<0&&on[4]&&cr.length>2?`${Math.round(120/(cr[2]-cr[0]))} beats per minute. The cell passes through all four regimes in every beat.`:`${REG[g]}. ${why[g]}`)},pics:[pic,traces(cs[1],hist,6)]});
+switches(q('.rules'),[['At rest, the potassium gates close.','Hold raises cross.'],['Charge gathers, and the cell fires.','Cross empties hold.'],['Once it has fired, the gates open.','While hold is latent, cross fades.'],['Open gates bring back the resting state.','While cross is latent, hold refills.'],['Calcium gates spring open at the threshold.','Hold and cross cannot settle in the middle.']],on,['Remove','Restore'],()=>{cr=[];me.wake()});
+q('input').addEventListener('input',e=>{I=+e.target.value;cr=[];me.wake()});
+for(let i=0;i<450;i++)step(.02);
+}</script>

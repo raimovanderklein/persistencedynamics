@@ -1,0 +1,60 @@
+<div class="fx" id="gens">
+<h1 class="ask">Each round is built on the one that closed</h1>
+<div class="top">
+<div class="pic"><canvas role="img" aria-label="One line of three star generations. Each closed round becomes a line, and the next round stands on it."></canvas><p class="cap">One line of descent. To the right: later. Upward: what a round stands on. A circle is a round that runs, a line is a round that has closed.</p></div>
+<div>
+<ul class="rules"></ul>
+<p class="say" aria-live="polite" style="min-height:8.2em"></p>
+<div class="tools"></div>
+</div>
+</div>
+<div class="after">
+<h2>The reading</h2>
+<div>
+<dl>
+<div><dt>Level</dt><dd>The life of a star. The burning of one fuel, a round on the page before this one, is a level down.</dd></div>
+<div><dt>What closes</dt><dd>One life, from the gathering of the gas to the scattering of what was made from it.</dd></div>
+<div><dt>What is left</dt><dd>Carbon, oxygen and heavier elements, which did not exist before.</dd></div>
+<div><dt>What it changes</dt><dd>How the next star burns, and what can form around it.</dd></div>
+</dl>
+<p>A persistor is a cycle that creates the structure for the next cycle to build on. The first stars began without carbon. A massive one had to contract until it was hot enough to make a trace of it, and only then could it burn hydrogen fast enough to hold itself up. A star that inherits carbon has it from the start. The carbon takes part in the burning and is not used up. It is passed on as structure, not as fuel.</p>
+<p>Without this handing on, one star would still follow another. Each would be the first. That is repetition. Recursion is the case in which a round differs because of the round before it.</p>
+<p>Generation and level are then two sides of one event. Of the four thresholds, only the last, from Conservation to Potentiality, leads out of a round and into the next. In time, it passes a generation. In structure, it adds a level: while a star runs it is a round, with two dimensions, but for its successor it no longer turns. It is simply there, to be built on. A dimension is gone, and the round has become an axis.</p>
+<p>A new round needs two axes. One stands already, left by the round that closed. The other arrives, and the new round has to close it itself. What was a means in one generation is part of what the next one is.</p>
+<p class="note">That the standing axis is what the previous generation left is our reading. The theory derives that a closed round becomes an axis, that a round needs two, and that one of them closes first. It does not say that the first is always the predecessor. We read no hold and cross at this level.</p>
+<p class="note">The astrophysics is known. One line is drawn, but the gas of a real star comes from many earlier ones. The switch shows a case that does not occur: what a star expels always reaches later stars. How much heavy material rocky planets need is an estimate, about a tenth of what the Sun has.</p>
+</div>
+</div>
+</div>
+<script>{
+const {C,mix,cl,ease,dot,text,say,picture,piece,switches}=Feel,root=document.getElementById('gens'),q=s=>root.querySelector(s),cv=root.querySelector('canvas'),TAU=Math.PI*2;
+const on=[1],RUN=6.5,FLAT=2.6,END=5,ONE=RUN+FLAT,ALL=3*ONE+END,R=50,STEP=50,X=i=>62+i*142,B=i=>240-(on[0]?i*STEP:0);
+let t=0;
+// The star of each generation: radius, colour, how much inherited material it holds.
+const S=[[33,'#C9DCE6',0],[27,'#F2E2B3',7],[15,'#EBC469',13]];
+const star=(x,i,X0,Y0,a,al)=>{const g=on[0]?i:0,[r,c,n]=S[g];x.globalAlpha=al;dot(x,X0,Y0,r,c,C.ink,1.5);
+  for(let k=0;k<n;k++){const z=Math.sqrt((k+.5)/n)*r*.78,b=k*2.39996+a*.12;dot(x,X0+Math.cos(b)*z,Y0+Math.sin(b)*z,g>1?1.7:2.3,C.soft)}
+  if(g>1){const b=a*.8;x.beginPath();x.ellipse(X0,Y0,31,31,0,0,TAU);x.strokeStyle=C.muted;x.lineWidth=1;x.stroke();dot(x,X0+Math.cos(b)*31,Y0+Math.sin(b)*31,4.5,'#A39A8A',C.ink,1.3)}x.globalAlpha=1};
+const pic=picture(cv,280,(x,p)=>{
+  const i=Math.min(2,Math.floor(t/ONE)),u=t>=3*ONE?ONE:t-i*ONE,f=ease((u-RUN)/FLAT);
+  // the gas everything starts from
+  x.setLineDash([2,6]);x.beginPath();x.moveTo(8,240);x.lineTo(432,240);x.strokeStyle=C.muted;x.lineWidth=1.6;x.stroke();x.setLineDash([]);
+  text(x,p,'hydrogen and helium',8,264,{px:16,c:C.soft});
+  for(let k=0;k<=i;k++){const X0=X(k),b=B(k),Y0=b-R,z=k<i?1:f,run=k===i?cl(u/.8):1;
+    // the place of a closed round, left open
+    if(z>0){x.globalAlpha=.55*z;x.setLineDash([2,5]);dot(x,X0,Y0,R,null,C.muted,1.2);x.setLineDash([]);x.globalAlpha=1}
+    if(z<1){ // running, or tilting until only a line is seen
+      x.globalAlpha=run;const g=ease(z*1.7),m=ease(z*1.7-.7),xe=X0+R+14,w=432-xe;
+      const cx=mix(X0,k<2?xe+w/2:X0,m),cy=mix(Y0,on[0]?b-STEP:b,on[0]?m:g),rx=mix(R,k<2&&on[0]?w/2:R,m),ry=mix(R,1.6,g),al=on[0]?1:1-m;
+      x.globalAlpha=run*al;x.beginPath();x.ellipse(cx,cy,Math.max(1,rx),ry,0,0,TAU);x.strokeStyle=C.ink;x.lineWidth=2.4;x.stroke();
+      const a=-Math.PI/2+TAU*cl(u/RUN);if(z===0)dot(x,X0+Math.cos(a)*R,Y0+Math.sin(a)*R,5,C.ink);
+      star(x,k,X0,Y0,t,run*(1-g));x.globalAlpha=1}
+    else if(on[0]){const xe=k<2?X0+R+14:X0-R,x2=k<2?432:X0+R,y=b-STEP;x.beginPath();x.moveTo(xe,y);x.lineTo(x2,y);x.strokeStyle=C.ink;x.lineWidth=4;x.stroke();
+      if(k<2)text(x,p,k?'more of them':'carbon, oxygen, iron',xe,y+22,{px:16,c:C.soft})}}
+});
+const run=[['The first generation. The gas holds hydrogen and helium, and no carbon. The star is large and hot, and has to make the first carbon itself.','The next generation. Carbon is there from the start. It takes part in the burning of hydrogen and is not used up.','A later generation. The gas now holds enough heavy material for rock, and planets form with the star.'],['The first generation. The gas holds hydrogen and helium, and no carbon.','The first generation again. The gas holds no carbon.','And again. Nothing here differs from the star before it.']];
+const me=piece(root,{step(d){t=(t+d)%ALL;const i=Math.min(2,Math.floor(t/ONE)),u=t>=3*ONE?ONE:t-i*ONE,k=on[0]?0:1;
+  say(q('.say'),t>=3*ONE?(k?'Three rounds, one after another. This is repetition.':'Three rounds, each on what the last one left. Three generations are three levels.'):u<RUN?run[k][i]:k?'The round closes. What it made does not reach the next star.':'The round closes. It no longer turns, and what it made is there for the next.')},pics:[pic]});
+switches(q('.rules'),[['What a star has made reaches the next.','Conservation opens the next Potentiality.']],on,['Remove','Restore'],()=>{t=0;me.wake()});
+t=ONE+2.6;me.tick(.02);
+}</script>
