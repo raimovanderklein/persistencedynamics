@@ -18,7 +18,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
 SITE = "https://persistencedynamics.com"
 THEORY = ["01-the-two-operations", "02-the-two-crossed-dimensions", "03-the-four-regimes",
           "04-why-this-order", "05-the-cycle-closes", "06-the-fractal-recursion", "07-the-five-dimensions", "09-how-it-could-be-wrong"]
-NAV = [("/persistor/", "The persistor"), ("/theory/", "The theory"), ("/lineage/", "What came before"), ("/about/", "About")]
+NAV = [("/persistor/", "The persistor", "Persistor"), ("/theory/", "The theory", "Theory"), ("/lineage/", "What came before", "Lineage"), ("/about/", "About", "About")]
 LINKS = {"theory/03-the-four-regimes.md": "/theory/#s3"}
 LINKS.update({f"theory/{s}.md": f"/theory/#s{i+1}" for i, s in enumerate(THEORY)})
 LINKS.update({"persistor/README.md": "/persistor/", "theory/08-what-came-before.md": "/lineage/", "about/README.md": "/about/"})
@@ -85,7 +85,7 @@ def jsonld(url, full, desc, kind="WebPage"):
 
 
 def page(url, title, desc, main, script="", full=None, kind="WebPage", index=True):
-    nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if url == u else ""}>{l}</a>' for u, l in NAV)
+    nav = "".join(f'<a href="{u}" aria-label="{l}"{" aria-current=\"page\"" if url == u else ""}><span class="nl">{l}</span><span class="ns" aria-hidden="true">{sh}</span></a>' for u, l, sh in NAV)
     full = full or f"{title} · Persistence Dynamics"
     if index:
         meta = f"""<link rel="canonical" href="{SITE}{url}">

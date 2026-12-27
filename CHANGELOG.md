@@ -2,6 +2,9 @@
 
 
 
+## 2026-12-27: Phone navigation
+
+- On phones the menu sits on one line under the name, with short labels (Persistor, Theory, Lineage, About) below 480 px. Screen readers keep the full names.
 ## 2026-12-27: Persistence is change, organised
 
 - Home opens with the line from *Riding Change*: "Persistence is not stillness. Persistence is change, organised." under "Everything is impermanent", with the tipper right after it. The section after the tipper is now headed "Why anything lasts".
