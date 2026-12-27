@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from figures import FIGS  # noqa: E402
+from piece_figures import FIGURES  # noqa: E402
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
 SITE = "https://persistencedynamics.com"
@@ -65,12 +66,72 @@ DESC = {
     "/persistor/": ("The persistor is the unit of Persistence Dynamics: one cycle that creates the structure for the next. "
                     "Everything that outlasts its own passing is a persistor, or is made of them."),
     "/theory/": ("How a persistor works, in eight steps: hold and cross, four regimes, the forced order, closure, "
-                 "cycles inside cycles, and how the theory could be wrong."),
+                 "each cycle built on the last, and how the theory could be wrong."),
     "/lineage/": ("What Persistence Dynamics builds on, from Cannon, Schrödinger and Prigogine to Maturana and Varela, "
                   "and how it sits beside Friston, Kauffman, Cronin and Walker."),
     "/about/": ("Persistence Dynamics is developed by Raimo van der Klein, founder of Encounter. First published on Zenodo "
                 "in May 2026, doi:10.5281/zenodo.20415561."),
 }
+
+
+# The interactive pieces, in the order a visitor meets them. Each belongs to one step of the theory and has a page
+# of its own under /theory/; the first, the bamboo, is the home page's opening.
+# (slug, short name, theory step, opening line, line that leads to it, page description)
+PIECES = [
+    ("", "Bamboo", 1, "Four relations keep a round going", "", ""),
+    ("pacemaker-cell", "Pacemaker cell", 3, "A threshold keeps the heart from settling",
+     "The bamboo sets its own rhythm by loading and letting go. So does the heart.",
+     "The beat of a heart cell read with hold and cross, in a published model: without its threshold the cell settles in the middle; without a relation it stops."),
+    ("immune-response", "Immune response", 4, "Each regime produces what the next one consumes",
+     "The heart shows how the regimes follow each other. An immune response shows what each one does.",
+     "An immune response as four types of system in one order: capacitor, factory, reactor, homeostat. Each with the relation that turns it."),
+    ("star", "Massive star", 5, "A star lasts for as long as its ash can become fuel",
+     "A round needs a return. In a star the return can be followed until it fails.",
+     "The core of a star read with hold and cross: contraction loads until the ash ignites, and every star ends with a load that does not reach that threshold."),
+    ("star-generations", "Star generations", 6, "Each round is built on the one that closed",
+     "When the last round of a star has closed, what it made is still there.",
+     "Recursion read in one line of stars: what a closed round leaves is what the next is built on, so each generation passed is a level."),
+    ("living-cell", "Five conditions", 7, "Five conditions, each resting on the one below",
+     "When one round rests on another, it matters where a stopped one is restored.",
+     "Identity, other, occurrence, closure, recursion: what has to be in place before a round can run, with systems that stop at each."),
+]
+purl = lambda slug: f"/theory/{slug}/" if slug else "/"
+DESC.update({purl(p[0]): p[5] for p in PIECES[1:]})
+
+
+def still(slug):
+    return f'<img src="/stills/{slug or "bamboo"}.png" alt="" width="360" height="360" loading="lazy">'
+
+
+def next_piece(i):
+    """The way on from piece i: one line, and the opening of the next piece."""
+    if i + 1 < len(PIECES):
+        slug, _, _, ask, lead, _ = PIECES[i + 1]
+        return f'<nav class="next" aria-label="Next"><p>{lead}</p><a href="{purl(slug)}">{ask} →</a></nav>'
+    return '<nav class="next" aria-label="Next"><p>The theory connects the six.</p><a href="/theory/">How a persistor works, in eight steps →</a></nav>'
+
+
+def plate(current=None):
+    """All six as one plate of small drawings."""
+    return '<ul class="plate">' + "".join(
+        f'<li><span aria-current="page">{still(p[0])}{p[1]}</span></li>' if i == current else
+        f'<li><a href="{purl(p[0])}">{still(p[0])}{p[1]}</a></li>' for i, p in enumerate(PIECES)) + "</ul>"
+
+
+def piece_pages(toc):
+    names = dict(toc)
+    for i, (slug, name, step, ask, _, desc) in enumerate(PIECES):
+        if not slug:
+            continue
+        body = (HERE / f"pieces/{slug}.html").read_text(encoding="utf-8")
+        body = re.sub(r"<!-- fig:(\w+) -->", lambda m: FIGURES[m.group(1)](), body)
+        body, _, script = body.partition("<script>")
+        head = body.rstrip().removesuffix("</div>\n</div>\n</div>")
+        rule = f'<p class="rulelink"><a href="/theory/#s{step}">In the theory: {html.escape(names[step][0].lower() + names[step][1:])} →</a></p>'
+        script = f'<script src="/feel.js"></script><script>{script}' if script else ""
+        main = (f'<link rel="stylesheet" href="/feel.css"><div class="piece">{head}{rule}</div></div></div>'
+                f'{next_piece(i)}{plate(i)}</div>{script}')
+        write(purl(slug), page(purl(slug), name, desc, main))
 
 
 def jsonld(url, full, desc, kind="WebPage"):
@@ -85,7 +146,7 @@ def jsonld(url, full, desc, kind="WebPage"):
 
 
 def page(url, title, desc, main, script="", full=None, kind="WebPage", index=True):
-    nav = "".join(f'<a href="{u}" aria-label="{l}"{" aria-current=\"page\"" if url == u else ""}><span class="nl">{l}</span><span class="ns" aria-hidden="true">{sh}</span></a>' for u, l, sh in NAV)
+    nav = "".join(f'<a href="{u}" aria-label="{l}"{" aria-current=\"page\"" if url == u else " aria-current=\"true\"" if url.startswith(u) else ""}><span class="nl">{l}</span><span class="ns" aria-hidden="true">{sh}</span></a>' for u, l, sh in NAV)
     full = full or f"{title} · Persistence Dynamics"
     if index:
         meta = f"""<link rel="canonical" href="{SITE}{url}">
@@ -182,6 +243,8 @@ def theory_page():
         title, rest = split_title((ROOT / f"theory/{s}.md").read_text())
         body = render(rest, f"theory/{s}.md", figs, live=True)
         body = re.sub(r"<h2>(.*?)</h2>", r'<h3 class="sub">\1</h3>', body)
+        body = body.replace(f'href="{SITE}/', 'href="/')
+        body += "".join(f'<a class="see" href="{purl(p[0])}">{still(p[0])}<span><b>{p[3]}</b><i>{p[1]}</i></span></a>' for p in PIECES if p[2] == i)
         toc.append((i, title))
         sections.append(f'<section id="s{i}"><h2 data-num="{i}">{html.escape(title)}</h2>{body}</section>')
     side = "".join(f'<li><span>{i}</span><a href="#s{i}">{html.escape(t)}</a></li>' for i, t in toc)
@@ -189,7 +252,7 @@ def theory_page():
 <div></div>
 <div class="body">
 <h1>The theory</h1>
-<p class="lede" style="margin-top:0">How a persistor works, in eight steps. Each answers one question and builds on the one before: what a persisting system does, what phases that gives, why they come in one order, why the cycle closes, how cycles stack, what has to be in place, and how the theory could be shown wrong.</p>
+<p class="lede" style="margin-top:0">How a persistor works, in eight steps. Each answers one question and builds on the one before: what a persisting system does, what phases that gives, why they come in one order, why the cycle closes, how each cycle builds on the last, what has to be in place, and how the theory could be shown wrong.</p>
 {''.join(sections)}
 <nav class="pager"><a href="/persistor/">← The persistor</a><a href="/lineage/">What came before →</a></nav>
 </div>
@@ -276,6 +339,7 @@ def home(toc):
 <h1 class="thesis">Persistence is not stillness.<br>Persistence is change, organised.</h1>
 <p style="margin:12px 0 0;font-size:15px;color:#6B655B">From <i>Riding Change</i>, by Raimo van der Klein.</p>
 {TIPPER}
+{next_piece(0)}
 </section>
 <section class="sec row">
 <div></div>
@@ -301,7 +365,8 @@ def home(toc):
 {section("What lasts is made of persistors", '''<p class="big">If it is still here while its parts move on, something in it is going round.</p>
 <p>A cell, an immune response, a team: each keeps its shape by running one cycle that creates the structure for the next. That cycle is the <b>persistor</b>, the unit of the theory. Everything that outlasts its own passing is a persistor, or is made of them. Persistors sit inside persistors, from a molecule to an institution. It is a large claim, and the theory is built so that it can be tested and could fail.</p>
 <p>A persistor keeps two things: its material, and the form that material has. Material handed on is gone. Form can be handed on and still be kept. A cook who gives away a meal no longer has it; a cook who gives away the recipe still does.</p>
-<p><a href="/persistor/">The persistor →</a></p>''')}
+<p><a href="/persistor/">The persistor →</a></p>
+</div><div></div></div><div class="row"><div></div><div style="grid-column:2/-1">''' + plate() + '''</div></div><div class="row"><div></div><div>''')}
 {section("Cross follows hold", f'''<p class="big">A persistor does two things. It <b>holds</b>: it keeps what it has gathered. It <b>crosses</b>: it reaches beyond itself to engage something else. The two are not independent switches. Cross follows hold, and spends it.</p>
 <p>At any moment each operation is either active or latent, and each acts on the other. While hold is active, it raises cross. While cross is active, it empties hold. While hold is latent, cross fades. While cross is latent, hold refills. Hold feeds cross and cross consumes hold. That opposition is what keeps a persistor turning, and it is the dynamic in Persistence Dynamics.</p>
 <p>In every regime two of these relations are at work, and one of the two operations is being pushed across its midline. No regime is a place to rest. The middle is: hold and cross both level, loss and refill in balance. A persistor goes round itself only when it cannot settle there, as the bamboo cannot. Otherwise its rounds run one level down.</p>''')}
@@ -332,6 +397,7 @@ def home(toc):
 SOURCES = {"/": ["site/build.py", "site/figures.py", "site/tipper.html"], "/persistor/": ["persistor/README.md"],
            "/theory/": [f"theory/{s}.md" for s in THEORY] + ["site/figures.py"],
            "/lineage/": ["theory/08-what-came-before.md"], "/about/": ["about/README.md"]}
+SOURCES.update({purl(p[0]): [f"site/pieces/{p[0]}.html", "site/piece_figures.py", "site/feel.js", "site/feel.css"] for p in PIECES[1:]})
 
 
 def lastmod(paths):
@@ -350,10 +416,14 @@ def main():
     OUT.mkdir(parents=True)
     toc = theory_page()
     home(toc)
+    piece_pages(toc)
     doc("persistor/README.md", "/persistor/", prev=("/", "Home"), nxt=("/theory/", "How it works: the theory"))
     doc("theory/08-what-came-before.md", "/lineage/", prev=("/theory/", "The theory"), nxt=("/about/", "About"))
     doc("about/README.md", "/about/", prev=("/lineage/", "What came before"), nxt=("/persistor/", "Start with the persistor"), kind="ProfilePage")
     shutil.copy(HERE / "style.css", OUT / "style.css")
+    shutil.copy(HERE / "feel.css", OUT / "feel.css")
+    shutil.copy(HERE / "feel.js", OUT / "feel.js")
+    shutil.copytree(HERE / "stills", OUT / "stills")
     shutil.copy(HERE / "favicon.svg", OUT / "favicon.svg")
     (OUT / "CNAME").write_text("persistencedynamics.com\n")
     shutil.copy(HERE / "og.png", OUT / "og.png")
@@ -366,6 +436,7 @@ def main():
         "(Potentiality, Construction, Encounter, Conservation) in one forced order. The unit is the persistor, "
         "a holon in Koestler's sense: one cycle that creates the structure for the next. Every closed cycle is one part of a larger one.\n\n"
         f"- [The persistor]({SITE}/persistor/): the unit of the theory; everything that outlasts its own passing is a persistor, or is made of them\n- [The theory]({SITE}/theory/): how a persistor works, in eight steps, and how it could be wrong\n"
+        + "".join(f"- [{p[1]}]({SITE}{purl(p[0])}): {p[5]}\n" for p in PIECES[1:]) +
         f"- [What came before]({SITE}/lineage/): the traditions the theory builds on\n- [About]({SITE}/about/): Raimo van der Klein, Encounter, and the paper (Zenodo, doi:10.5281/zenodo.20415561)\n")
     (OUT / "404.html").write_text(page("/404/", "Not found", "Page not found.", index=False, main=
         '<section class="sec row"><div></div><div><h1 class="thesis">This page does not persist.</h1>'

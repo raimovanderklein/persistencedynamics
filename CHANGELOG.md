@@ -1,12 +1,19 @@
 # Changelog
 
-## 2026-12-27: Phone navigation
-
-- On phones the menu sits on one line under the name, with short labels (Persistor, Theory, Lineage, About) below 480 px. Screen readers keep the full names.
-
 ## 2026-12-27: Persistence is change, organised
 
 - Home opens with the line from *Riding Change*: "Persistence is not stillness. Persistence is change, organised." under "Everything is impermanent", with the tipper right after it. The section after the tipper is now headed "Why anything lasts".
+
+## 2026-12-27: Example pages, new labels for the bamboo
+
+- Five new pages under the theory: a pacemaker cell, an immune response, a massive star, star generations and the five conditions. Each is linked from its step and from a plate of small drawings on home.
+- The bamboo: hold is now its upright position and cross the water that loads against it, so that filling up to the tipping point is Potentiality, as in the heart cell. The movement is unchanged; the four sentences now start with the filling. New share image to match. Hold is green and cross is blue on every page.
+- Step 3 says that cross is what loads and hold is what gives way.
+- Step 6 is now "Each cycle builds on the last": generations first, levels following from them.
+
+## 2026-12-27: Phone navigation
+
+- On phones the menu sits on one line under the name, with short labels (Persistor, Theory, Lineage, About) below 480 px. Screen readers keep the full names.
 
 ## 2026-12-25: Something returns
 
