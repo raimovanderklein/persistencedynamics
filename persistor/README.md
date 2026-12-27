@@ -8,7 +8,7 @@ It is a large claim. It says that what lasts against its own passing, at every s
 
 ## A whole and a part
 
-Every persistor contains smaller persistors and sits inside a larger one. A T-cell runs inside an immune response, which runs inside a body, which runs inside a life. In Arthur Koestler's word, a persistor is a **holon**: a whole to the parts below it and a part of the whole above it. Koestler gave every holon two tendencies, a self-assertive one that keeps it whole and an integrative one that joins it to something larger. In Persistence Dynamics these are the two operations: **hold** keeps the self, and **cross** engages what is beyond it. What the persistor adds to the holon is the order in which the two take turns, and the condition under which a round closes.
+Every persistor is built on persistors that closed before it, and what it leaves is built on in turn. An immune response starts from the memory that earlier responses left, and leaves memory for the next. Every persistor also contains smaller persistors and sits inside a larger one. A T-cell runs inside an immune response, which runs inside a body, which runs inside a life. In Arthur Koestler's word, a persistor is a **holon**: a whole to the parts below it and a part of the whole above it. Koestler gave every holon two tendencies, a self-assertive one that keeps it whole and an integrative one that joins it to something larger. In Persistence Dynamics these are the two operations: **hold** keeps the self, and **cross** engages what is beyond it. What the persistor adds to the holon is the order in which the two take turns, and the condition under which a round closes.
 
 ## How a persistor runs
 
