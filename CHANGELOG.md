@@ -1,6 +1,10 @@
 # Changelog
 
 
+
+## 2026-12-27: Phone navigation
+
+- On phones the menu sits on one line under the name, with short labels (Persistor, Theory, Lineage, About) below 480 px. Screen readers keep the full names.
 ## 2026-12-25: Something returns
 
 - Home: a round closes when something returns to what let go, at least a signal. Coffee cooling against a flame, and "All dissipative systems spend. Persistors are the ones where something returns."
