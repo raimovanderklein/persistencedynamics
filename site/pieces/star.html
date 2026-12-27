@@ -1,0 +1,63 @@
+<div class="fx" id="star">
+<h1 class="ask">A star lasts for as long as its ash can become fuel</h1>
+<div class="top">
+<div class="pic"><canvas role="img" aria-label="Cross-section of a star whose core burns one fuel after another"></canvas><p class="cap">Cross-section, not to scale. Each shell is left by a round. Black arrows: gravity. Red arrows: the pressure that fusion sustains.</p></div>
+<div>
+<p style="margin:0 0 6px">Mass of the star, in Suns</p>
+<ul class="rules"></ul>
+<p class="say" aria-live="polite" style="min-height:6.8em"></p>
+<div class="tools"></div>
+</div>
+</div>
+<div class="rec"><p><span style="color:var(--bam)">Hold: matter in the core that does not burn yet</span> <span style="color:var(--water)">Cross: contraction, which heats it</span></p><canvas data-px="190" role="img" aria-label="Hold and cross over time, with the regimes"></canvas></div>
+<div class="after">
+<h2>The reading</h2>
+<div>
+<dl>
+<div><dt>Level</dt><dd>The core of the star. One round is the burning of one fuel.</dd></div>
+<div><dt>Hold</dt><dd>Matter in the core that does not burn: gas at first, afterwards the ash of the last round. It is what gives way at ignition.</dd></div>
+<div><dt>Cross</dt><dd>Contraction. It heats the core, and so loads against that inertness.</dd></div>
+<div><dt>What returns</dt><dd>Ash. It exists because the fuel was burned, and it is the only fuel the core has for another round.</dd></div>
+</dl>
+<p>A core that does not burn cannot carry the star, so it contracts: hold raises cross. Contraction heats it until it ignites: cross empties hold. Once it burns, the pressure of fusion stops the contraction. While the core is held up, new ash gathers at its centre: while cross is latent, hold refills.</p>
+<p>The regimes then fall where their types say they should. Contraction toward ignition is Potentiality, a load against a threshold. The long, steady burning is Encounter, the reactor, in which countless nuclei meet side by side. For most of its life a star is in Encounter.</p>
+<p>Read this way, every star stops in the same regime. The core contracts once more and does not ignite: a Potentiality whose load never reaches its threshold. In a light star, the pressure of its electrons halts the contraction first, and a white dwarf remains. In a heavy one the core is iron in the end, which gives no heat when it fuses, and the core collapses. Mass decides how many rounds a star has. It does not decide in which regime it stops.</p>
+<p class="note">What this does and does not show. This is known astrophysics, read with the theory, and predicts nothing new about stars. The assignment of hold and cross is ours. The four relations allow three others; we chose the one in which ignition is the threshold that ends Potentiality. That every star stops in one regime follows from this choice.</p>
+<p class="note">The curves follow the four relations and are not a stellar model. Real rounds differ enormously in length; for a star of 25 Suns, textbook models give about 7 million years for hydrogen, 500,000 for helium, 600 for carbon, and one day for silicon. The mass limits are approximate. The end shown for 0.3 Suns is calculated: such stars outlast the present age of the universe, so none has reached it yet. Only the core is read here. Fusion continues in shells around it, and those are rounds of their own.</p>
+</div>
+</div>
+</div>
+<script>{
+const {C,mix,cl,ease,rnd,dot,text,say,picture,piece,traces,regime,REG}=Feel,root=document.getElementById('star'),q=s=>root.querySelector(s),cs=root.querySelectorAll('canvas'),TAU=Math.PI*2;
+const EL=[['hydrogen','#F2E2B3'],['helium','#EBC469'],['carbon','#A39A8A'],['neon','#E0956E'],['oxygen','#8FB6CB'],['silicon','#C4B79F'],['iron','#4A4640']];
+const RC=[126,90,70,55,42,30,20],X0=162,Y0=172;
+// mass, how many fuels its core can ignite, how it ends
+const ST=[['0.3',1,'A white dwarf of helium. A star this light burns so slowly that none has reached this point yet.'],['1, the Sun',2,'A white dwarf of carbon and oxygen. This is how the Sun will end.'],['9',3,'A core of oxygen and neon, at the limit between a white dwarf and collapse.'],['25',6,'Iron gives no heat when it fuses. The core collapses in less than a second, and the outer layers are expelled.']];
+// k: the fuel in the core. h: how much of it does not burn. c: contraction.
+let s=3,k=0,h=1,c=.5,T=0,end=0;const hist=[];
+const reset=()=>{k=0;h=1;c=.5;end=0},ashOf=i=>s===2&&i>=3?4:i,name=i=>s===2&&i>=3?'oxygen, neon':EL[i][0],nm=i=>s===2&&i>=3?'oxygen-neon ash':EL[i][0];
+function step(d){T+=d;const v=d*(.42+.05*k),H=h>.5,B=c>.5;
+  c=cl(c+(H?v:-v));
+  if(B){if(k<ST[s][1])h=cl(h-v);else if(c>=1)end+=d}
+  else{h=cl(h+v);if(!H&&h>.5)k++} // the ash is now most of the core: the next fuel
+  hist.push([T,h,c]);while(hist[0][0]<T-16)hist.shift();
+  if(end>9)reset()}
+const arrow=(x,a,r1,r2,col,w)=>{const p=(r,b=0)=>[X0+Math.cos(a+b)*r,Y0+Math.sin(a+b)*r],g=Math.sign(r2-r1);x.beginPath();x.moveTo(...p(r1));x.lineTo(...p(r2));x.moveTo(...p(r2-g*7,6/r2));x.lineTo(...p(r2));x.lineTo(...p(r2-g*7,-6/r2));x.strokeStyle=col;x.lineWidth=w;x.stroke()};
+const pic=picture(cs[0],345,(x,p)=>{
+  const iron=s===3&&end>0,dwarf=s<3&&end>0,z=iron?ease(end/.5):0,o=dwarf?ease(end/4):iron?ease((end-.5)/4):0;
+  const g0=regime(h,c),ash=g0===2?.3*(1-2*h):g0===0?.3+.7*2*h:0,sw=1+.1*(1-c); // share of the core burned; the core tightens as it contracts
+  for(let i=0;i<=k;i++){const core=i===k&&k>0,r=core?(iron?mix(RC[k]*sw,5,z):RC[k]*sw):RC[i]*(1+o*.55*(1-i/(k+1)));x.globalAlpha=i<k?1-o*.9:1;dot(x,X0,Y0,r,EL[ashOf(i)][1],C.ink,1.4)}
+  x.globalAlpha=1;const a=RC[Math.min(6,k+1)]*sw*Math.sqrt(ash);
+  if(ash>.02)dot(x,X0,Y0,a,EL[ashOf(k+1)][1],C.ink,1.4);
+  for(let i=0;i<8;i++){const b=i*TAU/8+.2;if(!o)arrow(x,b,RC[0]+30,RC[0]+13,C.ink,1.8);const pr=h<.5||k>0?1-c:0;if(pr>.03&&!o){x.globalAlpha=pr;arrow(x,b+TAU/16,RC[0]+5,RC[0]+5+16*pr+3,C.out,1.8);x.globalAlpha=1}}
+  if(!o){const L=[];for(let i=0;i<=k;i++)L.push([name(i),i<k?(RC[i]+RC[i+1]*sw)/2:(a+RC[k])/2]);if(ash>.3)L.push([name(k+1),a*.4]);
+    L.forEach(([t,r],i)=>{const yy=40+i*37,b=-.95+i*.27,x1=X0+Math.cos(b)*r,y1=Y0+Math.sin(b)*r;x.beginPath();x.moveTo(x1,y1);x.lineTo(326,yy);x.lineTo(333,yy);x.strokeStyle=C.ink;x.lineWidth=1;x.stroke();dot(x,x1,y1,2,C.ink);text(x,p,t,338,yy+5,{px:16})})}
+  else text(x,p,dwarf?(s===2?'oxygen and neon':s===1?'carbon and oxygen':'helium'):'collapsed core',338,Y0+5,{px:16,c:C.soft});
+});
+const me=piece(root,{step(d){step(d);const g=regime(h,c),f=EL[k][0];
+  say(q('.say'),end?`Stopped in Potentiality, after ${['one round','two rounds','three rounds','six rounds'][s]}. ${ST[s][2]}`:g===3?`Potentiality. The ${nm(k)} in the core does not burn. The core contracts and heats.`:g===2?`Construction. The ${nm(k)} has ignited. Fusion takes over the weight, and the contraction fades.`:g===0?`Encounter. The ${nm(k)} burns and leaves ${nm(k+1)}. The contraction has stopped.`:`Conservation. The core is now ${nm(k)}, which does not burn. What still burns around it holds it up.`)},pics:[pic,traces(cs[1],hist,16)]});
+const ul=q('.rules');ul.innerHTML=ST.map(r=>`<li><button aria-pressed="false"><b>${r[0]}</b><span></span></button></li>`).join('');const bs=[...ul.querySelectorAll('button')];
+const show=()=>bs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===s);b.style.minHeight='46px';b.firstChild.style.color=i===s?'':'var(--muted)';b.lastChild.textContent=i===s?'Shown':'Show'});
+bs.forEach((b,i)=>b.addEventListener('click',()=>{s=i;hist.length=0;reset();show();me.wake()}));show();
+for(let i=0;i<520;i++)step(.02);
+}</script>
