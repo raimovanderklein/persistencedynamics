@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27: Persistence is change, organised
+
+- Home opens with the line from *Riding Change*: "Persistence is not stillness. Persistence is change, organised." under "Everything is impermanent", with the tipper right after it. The section after the tipper is now headed "Why anything lasts".
+
 ## 2026-12-27: Example pages, new labels for the bamboo
 
 - Five new pages under the theory: a pacemaker cell, an immune response, a massive star, star generations and the five conditions. Each is linked from its step and from a plate of small drawings on home.
@@ -10,6 +14,7 @@
 ## 2026-12-27: Phone navigation
 
 - On phones the menu sits on one line under the name, with short labels (Persistor, Theory, Lineage, About) below 480 px. Screen readers keep the full names.
+
 ## 2026-12-25: Something returns
 
 - Home: a round closes when something returns to what let go, at least a signal. Coffee cooling against a flame, and "All dissipative systems spend. Persistors are the ones where something returns."
@@ -17,6 +22,7 @@
 - Home: a persistor keeps material and form; form can be handed on and kept.
 - The cycle closes: closure defined by the return; 1/φ stated as a conjecture.
 - Home no longer lists the golden-ratio numbers or the turning-point prediction; it names what would break each rule. Both stay on "How it could be wrong".
+
 ## 2026-12-24: Everything is impermanent
 
 - Home opens "Everything is impermanent. So why does anything last?" and, after the tipper, answers "Because some things return": whatever lasts under knocks needs a cross that answers its hold, and pieces turn that answer into a round. New computed figure: the same knocks with and without an answer.
@@ -24,6 +30,7 @@
 - "No regime is a resting state, so the cycle runs" corrected on home and in step 1: the point between the regimes can be a resting point; a thing goes round itself only when it cannot settle there.
 - The I Ching, the main inspiration, opens the answer on home as an epigraph and comes first on the lineage page.
 - Step 1 gains "Why lasting needs it", with the conditions, the limits (flame, bathtub, proton, orbit, tide pool) and the prior work.
+
 ## Unreleased
 - 2026-12-24: New share image (`site/og.png`): the water-tipper, stuck, with one line struck out. Replaces the hold and cross square.
 - 2026-12-24: Home opens with an interactive bamboo water-tipper (`site/tipper.html`): remove any of the four relations and see where the loop gets stuck. Each relation is the only way out of one regime. Hold and cross are simulated live and kept between empty and full. The still figure of the four relations is removed from home.
